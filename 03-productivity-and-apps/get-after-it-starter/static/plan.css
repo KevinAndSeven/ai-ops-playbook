@@ -1,0 +1,265 @@
+/* Thirteen-week planner. */
+.plan-shell { padding-bottom: 120px; }
+/* The app name, date and the way back to Today live in the shared top bar. */
+.plan-header { margin-bottom: var(--s-4); }
+.plan-tab:focus-visible, .plan-btn:focus-visible,
+.chip:focus-visible, .target-ring:focus-visible, .plan-field:focus-visible, .plan-select:focus-visible, .milestone-check:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}
+
+.plan-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 3px; margin-bottom: var(--s-6); background: var(--sunken); border-radius: 999px; }
+.plan-tab { min-height: var(--hit); border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-size: var(--text-md); font-weight: var(--w-semibold); }
+.plan-tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-topbar-tab); }
+
+.plan-section { margin: 0 0 var(--s-8); }
+.plan-section > h2, .plan-h2 { margin: 0 0 var(--s-2); font-size: var(--text-sm); font-weight: var(--w-semibold); color: var(--ink-2); letter-spacing: 0.01em; }
+.plan-hint { margin: 0 0 var(--s-2); font-size: var(--text-sm); color: var(--ink-3); }
+.plan-kicker { margin: 0 0 var(--s-1); font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.plan-title { margin: 0 0 var(--s-4); font-size: var(--text-display); overflow-wrap: anywhere; line-height: var(--lh-tight); font-weight: var(--w-semibold); letter-spacing: -0.02em; text-wrap: balance; }
+
+.plan-field, .plan-select {
+  width: 100%; min-height: var(--s-12); padding: var(--s-3) var(--s-4);
+  border: 1px solid transparent; border-radius: var(--radius); background: var(--field); color: var(--ink);
+  font-size: var(--text-base); line-height: var(--lh-snug);
+}
+textarea.plan-field { min-height: 84px; resize: vertical; }
+.plan-field::placeholder { color: var(--ink-3); }
+.plan-select { appearance: auto; }
+.plan-row { display: flex; gap: var(--s-2); align-items: center; min-width: 0; }
+.plan-row > .plan-field, .plan-row > .plan-select { flex: 1; min-width: 0; }
+.plan-stack { display: grid; gap: var(--s-2); }
+@media (pointer: coarse) { .plan-field, .plan-select { font-size: 16px; } }
+
+.plan-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--s-12); padding: 0 var(--s-5); border: 0; border-radius: 999px;
+  font-size: var(--text-base); font-weight: var(--w-semibold); white-space: nowrap;
+}
+.plan-btn.primary { background: var(--accent); color: var(--on-accent); }
+.plan-btn.ghost { background: transparent; color: var(--ink-2); }
+.plan-btn.ghost:hover { color: var(--ink); background: var(--field); }
+.plan-btn.soft { background: var(--accent-soft); color: var(--accent); }
+.plan-btn.small { min-height: var(--hit); padding: 0 var(--s-4); font-size: var(--text-md); }
+.plan-btn.wide { width: 100%; }
+.plan-btn[disabled] { opacity: 0.5; cursor: default; }
+
+.morning-cta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4); margin-bottom: var(--s-8); border-radius: var(--radius-lg); background: var(--accent-soft); }
+.morning-cta p { margin: 0; font-size: var(--text-md); color: var(--ink); }
+.morning-cta strong { display: block; font-weight: var(--w-semibold); }
+
+/* Targets */
+.target-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.target { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-3) var(--s-3) var(--s-2); border-radius: var(--radius); background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+.target-ring {
+  flex: 0 0 var(--hit); width: var(--hit); height: var(--hit); display: grid; place-items: center; margin: -6px 0;
+  border: 0; background: none; border-radius: 999px;
+}
+.target-ring .ring { width: var(--ring-must); height: var(--ring-must); display: grid; place-items: center; border: 1.5px solid var(--ring-color); border-radius: 999px; font-size: var(--text-xs); font-weight: var(--w-semibold); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.target.done .target-ring .ring { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.target-body { flex: 1; min-width: 0; }
+.target-text { margin: 0; font-size: var(--text-lg); line-height: var(--lh-snug); font-weight: var(--w-medium); overflow-wrap: anywhere; }
+.target.done .target-text { color: var(--ink-3); }
+.target-empty { color: var(--ink-3); font-weight: var(--w-regular); }
+.target-meta { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); margin-top: var(--s-1); font-size: var(--text-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.target-edit { flex: 0 0 auto; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--s-3); border: 0; border-radius: 999px; background: var(--field); color: var(--ink-2); font-size: var(--text-md); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+@media (pointer: coarse) { .chip { min-height: var(--hit); } }
+
+/* Goals */
+.goal-card { padding: var(--s-5); margin-bottom: var(--s-4); border-radius: var(--radius-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--separator); }
+.goal-head { display: flex; gap: var(--s-3); align-items: baseline; justify-content: space-between; }
+.goal-title { margin: 0; font-size: var(--text-lg); font-weight: var(--w-semibold); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.goal-num { color: var(--ink-3); font-weight: var(--w-medium); margin-right: var(--s-1); }
+.goal-why { margin: var(--s-1) 0 0; font-size: var(--text-md); color: var(--ink-2); overflow-wrap: anywhere; }
+.progress { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-3) 0; font-size: var(--text-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 6px; border-radius: 999px; background: var(--field); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); border-radius: 999px; transition: width var(--t-slow) var(--ease-out); }
+.milestones, .linked { list-style: none; margin: 0; padding: 0; }
+.milestones li, .linked li { display: flex; align-items: center; gap: var(--s-2); min-height: 40px; font-size: var(--text-md); }
+.milestone-check { width: 20px; height: 20px; accent-color: var(--accent); flex: 0 0 auto; }
+@media (pointer: coarse) { .milestones li, .linked li { min-height: var(--hit); } .milestone-check { width: 24px; height: 24px; } }
+.milestones .done-text, .linked .done-text { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ring-color); }
+.goal-sub { margin: var(--s-4) 0 var(--s-1); font-size: var(--text-xs); font-weight: var(--w-semibold); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.goal-roadmap { margin: 0; font-size: var(--text-md); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.goal-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+.linked .item-state { margin-left: auto; font-size: var(--text-xs); color: var(--ink-3); }
+.linked .item-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.weeks-strip { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; margin: var(--s-2) 0 var(--s-1); }
+.weeks-strip span { height: 8px; border-radius: 3px; background: var(--field); }
+.weeks-strip span.past { background: color-mix(in srgb, var(--accent) 40%, var(--field)); }
+.weeks-strip span.now { background: var(--accent); }
+.week-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-4); }
+.week-nav .plan-kicker { margin: 0; text-align: center; flex: 1; }
+
+/* Morning flow */
+.morning { position: fixed; inset: 0; top: 0; z-index: 15; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.morning-inner { width: min(var(--measure), 100% - 2 * var(--gutter)); min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: calc(var(--s-6) + env(safe-area-inset-top, 0px)) 0 0; }
+.morning-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-8); }
+.morning-close { min-height: var(--hit); padding: 0 var(--s-2); margin-left: calc(-1 * var(--s-2)); }
+.morning-progress { margin: 0; font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.morning-step { flex: 1; }
+.morning-step .plan-title { font-size: 26px; }
+.morning-bar {
+  position: sticky; bottom: 0; display: grid; grid-template-columns: auto auto 1fr; gap: var(--s-2);
+  padding: var(--s-4) 0 calc(var(--s-4) + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--bg) 30%);
+}
+.morning-bar .primary { justify-self: end; min-width: 140px; }
+.dots { display: flex; gap: 6px; }
+.dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--line); }
+.dots span.on { background: var(--accent); }
+.summary-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); font-size: var(--text-base); }
+.summary-list li { padding: var(--s-3) var(--s-4); border-radius: var(--radius); background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); overflow-wrap: anywhere; }
+.summary-list .label { display: block; font-size: var(--text-xs); color: var(--ink-3); }
+
+.plan-body.morning-open { overflow: hidden; }
+.plan-body .toast { z-index: 30; }
+@media (max-width: 480px) {
+  .plan-title { font-size: 24px; }
+  .goal-card { padding: var(--s-4); }
+  .morning-bar { grid-template-columns: auto auto 1fr; }
+  .morning-bar .primary { min-width: 120px; }
+  .morning-cta { flex-direction: column; align-items: stretch; }
+}
+
+/* Fixes after the first screenshot pass */
+.goal-card .plan-field, .goal-card .plan-select, .target .plan-field, .target .plan-select { background: var(--bg); }
+.goal-card .bar { background: var(--line); }
+.goal-card .chip, .target .chip { background: var(--bg); }
+.goal-title { font-weight: var(--w-medium); }
+.plan-title:focus { outline: none; }
+.morning-open .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+/* Round 1 critique fixes */
+.check-label { display: flex; align-items: center; gap: var(--s-2); flex: 1; min-width: 0; min-height: var(--hit); cursor: pointer; }
+.milestones li, .linked li { gap: var(--s-1); }
+.confirm-box { padding: var(--s-4); border-radius: var(--radius); background: var(--warn-soft); }
+.confirm-box p { margin: 0 0 var(--s-3); font-size: var(--text-md); color: var(--ink); }
+.quarter-settings > summary { cursor: pointer; min-height: var(--hit); display: flex; align-items: center; list-style: none; }
+.quarter-settings > summary::-webkit-details-marker { display: none; }
+.quarter-settings > summary::after { content: "›"; margin-left: var(--s-2); transition: transform var(--t-base) var(--ease-out); }
+.quarter-settings[open] > summary::after { transform: rotate(90deg); }
+.target-more > summary { cursor: pointer; min-height: var(--hit); display: flex; align-items: center; font-size: var(--text-md); font-weight: var(--w-medium); color: var(--ink-2); list-style: none; }
+.target-more > summary::-webkit-details-marker { display: none; }
+.target-more > summary::before { content: "+"; width: 1.2em; color: var(--accent); font-weight: var(--w-semibold); }
+.target-more[open] > summary::before { content: "−"; }
+.link-panel { display: block !important; padding: var(--s-2) 0 var(--s-3) var(--s-8); }
+.target.gone .target-text { color: var(--ink-3); }
+.target-ring[disabled] { cursor: default; }
+
+/* Round 2: Finish stays on the right when Skip is hidden */
+.morning-bar .primary { grid-column: 3; }
+
+/* Apple pass: the page title sits right under the top bar, fields use the softer field radius.
+   The morning flow is modal and covers the whole screen. The top bar is hidden while it is open. */
+.plan-shell { padding-top: var(--s-6); }
+
+.plan-field, .plan-select { border-radius: var(--radius-field); }
+.plan-field:focus, .plan-select:focus { background: var(--surface); }
+.target { background: var(--surface); box-shadow: inset 0 0 0 1px var(--separator); }
+.morning-cta { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+.plan-btn { max-width: 100%; }
+@media (max-width: 480px) {
+  .plan-btn { padding: 0 var(--s-4); }
+  .week-nav { flex-wrap: wrap; }
+  .goal-head { flex-wrap: wrap; }
+}
+
+/* Mobile polish (Dec 11, 2026). */
+@media (max-width: 719px), (pointer: coarse) {
+  .plan-field, .plan-select { font-size: 16px; }
+  .morning { overscroll-behavior-y: contain; }
+}
+@media (max-width: 719px) {
+  .plan-tabs { width: 100%; }
+  .plan-shell { padding-top: var(--s-5); }
+  /* Flex and grid children may shrink below their content. */
+  .goal-card > *, .goal-head > *, .target-body, .plan-row > *, .plan-stack > *, .morning-cta > *,
+  .week-nav > *, .milestones li > *, .linked li > *, .summary-list li, .progress > * { min-width: 0; }
+  .goal-card, .target, .morning-cta, .summary-list li, .confirm-box { max-width: 100%; overflow-wrap: anywhere; }
+  .plan-row { flex-wrap: wrap; }
+  .plan-row > .plan-field, .plan-row > .plan-select { flex: 1 1 160px; }
+  .chip { max-width: 100%; min-height: var(--hit); }
+  .target-edit { max-width: 100%; }
+  .link-panel { padding-left: var(--s-4); }
+
+  /* 13 weeks fit as a fixed grid from 360px up. */
+  .weeks-strip { grid-template-columns: repeat(13, minmax(0, 1fr)); }
+
+  /* The morning flow is modal and full screen: it sits above the bottom tab bar (z-index 40),
+     and plan.js hides the bar while it is open (body.sheet-open). The toast stays above it. */
+  .morning { z-index: 46; height: 100vh; height: 100dvh; }
+  .plan-body .toast { z-index: 47; }
+  .morning-inner {
+    width: 100%;
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+    padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
+  }
+  .morning-bar { grid-template-columns: auto auto minmax(0, 1fr); }
+}
+
+.plan-shell .plan-tabs { margin-bottom: 18px; }
+.plan-overview {
+  margin-bottom: 22px; padding: 18px; color: white; border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at 85% 10%,#237b69,transparent 58%),linear-gradient(135deg,#083934,#075847);
+  box-shadow: var(--shadow-md);
+}
+.plan-overview .plan-period { flex: 1; text-align: center; }
+.plan-period strong { display: block; font-size: 19px; font-weight: 640; letter-spacing: -.025em; }
+.plan-overview .plan-kicker { margin: 2px 0; color: #cef3e5; font-size: 13px; }
+.plan-overview .week-nav { margin: 0; flex-wrap: nowrap; gap: 6px; }
+.week-nav .plan-btn.ghost {
+  width: 44px; height: 44px; padding: 0; color: white;
+  background: #ffffff1a; font-size: 25px; font-weight: 450; flex: none;
+}
+.week-nav .plan-btn.ghost:focus-visible { outline-color: white; }
+.plan-overview .weeks-strip { gap: 5px; margin: 17px 2px 2px; }
+.plan-overview .weeks-strip span { background: #ffffff30; height: 6px; }
+.plan-overview .weeks-strip .past { background: #83e5bc; }
+.plan-overview .weeks-strip .now { background: #fff2a6; box-shadow: 0 0 10px #fff2a680; }
+.plan-overview .plan-title { font-size: 24px; margin: 6px 0; letter-spacing: -.035em; }
+.return-today { margin: -10px 0 16px; }
+.plan-view > .plan-section:not(.daily-targets), .goal-card {
+  border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--surface);
+  box-shadow: var(--shadow-sm); margin-bottom: 14px; padding: 18px; min-width: 0;
+}
+.plan-view > .plan-section > h2, .plan-view .plan-h2, .goal-title {
+  display: block; color: var(--ink); font-size: 17px; letter-spacing: -.02em; font-weight: 640;
+}
+.plan-view .daily-targets { margin-bottom: 22px; }
+.plan-view .daily-targets h2 {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 4px 12px; font-size: 20px; letter-spacing: -.035em;
+}
+.target-count { font-size: 13px; color: var(--accent); font-weight: 580; letter-spacing: -.01em; }
+.daily-targets .target {
+  padding: 14px 8px; align-items: center; gap: 6px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--hairline); border-radius: 18px;
+}
+.target-text { font-size: 16px; letter-spacing: -.016em; font-weight: 570; }
+.target.done .target-text { text-decoration: line-through; }
+.target-meta { font-size: 13px; }
+.target-meta span + span::before { content: "·"; margin-right: 8px; }
+.target-ring .ring { color: var(--accent); border-color: var(--accent); }
+.target-ring:active .ring { animation: snap-check 300ms var(--ease-out); }
+.plan-btn.small.target-edit { padding: 0 10px; color: var(--accent); }
+.plan-btn { white-space: normal; }
+.plan-stack, .target-list { grid-template-columns: minmax(0,1fr); }
+.target-editor { margin-top: 12px; animation: rise var(--t-base) var(--ease-out); }
+.plan-view .plan-field, .plan-view .plan-select { background: var(--bg); border: 1px solid var(--hairline); font-size: 16px; }
+.plan-view .plan-field:focus, .plan-view .plan-select:focus { background: var(--surface); }
+.plan-view textarea.plan-field { min-height: 72px; }
+.plan-view .goal-card .bar { height: 8px; }
+.goal-card .bar > span { background: linear-gradient(90deg, var(--accent), #39b98e); }
+.quarter-settings .goal-sub { margin: 0; }
+@media (max-width: 370px) {
+  .plan-overview, .plan-view > .plan-section:not(.daily-targets), .goal-card { padding: 14px; }
+  .plan-period strong { font-size: 17px; }
+  .morning-bar .plan-btn { min-width: 0; padding: 0 12px; }
+  .plan-btn.small { padding: 0 10px; }
+  .target-meta span + span::before { content: none; }
+}

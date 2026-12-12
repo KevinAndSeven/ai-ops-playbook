@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "port": 8787,
+  "local_token": "",
+  "must_do_cap": 3,
+  "models": [],
+  "anthropic_enabled": false,
+  "backup_destinations": []
+}

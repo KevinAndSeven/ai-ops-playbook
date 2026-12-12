@@ -1,0 +1,353 @@
+/* Shared navigation and appearance controls. */
+:root {
+  /* Where sticky parts, panels and backdrops start: just under the bar. */
+  --topbar-offset: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+}
+
+/* Anchors and jump targets land below the bar. */
+html { scroll-padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + var(--s-3)); }
+
+.app-topbar {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(var(--s-6), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--s-6), env(safe-area-inset-right, 0px));
+}
+
+.app-topbar-name, .app-topbar-end { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.app-topbar-name {
+  font-size: var(--text-topbar);
+  letter-spacing: -.035em;
+  font-weight: 710;
+  transition: transform var(--t-base) var(--ease-out);
+}
+.app-topbar-name::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: var(--accent);
+  clip-path: polygon(0 85%,32% 24%,44% 46%,23% 85%,32% 85%,68% 12%,100% 85%,77% 85%,66% 57%,53% 85%);
+}
+.app-topbar-end { margin-left: auto; gap: 6px; margin-right: -8px; }
+.app-topbar-date { font-size: 13px; letter-spacing: -.01em; font-weight: 520; color: var(--ink-2); }
+.theme-toggle {
+  height: 44px; width: 44px; display: grid; place-items: center; border: none;
+  background: transparent; color: var(--ink); border-radius: 50%;
+}
+.theme-icon { width: 22px; height: 22px; transition: transform var(--t-slow) var(--spring); }
+.theme-toggle:active .theme-icon { transform: rotate(45deg) scale(.8); }
+.app-topbar.is-compact { box-shadow: 0 1px var(--line), var(--shadow-sm); }
+.is-compact .app-topbar-name { font-size: 17px; animation: rise var(--t-base) var(--ease-out); }
+.app-tabs { display: flex; align-items: center; padding: 3px; gap: 2px; }
+.app-tab {
+  display: flex; justify-content: center; align-items: center; min-height: 32px;
+  padding: 0 clamp(10px,1.45vw,20px); border-radius: 99px; color: var(--ink-2);
+  font-size: 14px; font-weight: 590; text-decoration: none; white-space: nowrap;
+}
+.app-tab:hover { background: var(--sunken); }
+
+.app-tabs { min-width: 0; max-width: 100%; }
+.theme-toggle { cursor: pointer; }
+
+/* 44px hit area around the 32px pill, without changing how it looks. */
+.app-tab { position: relative; }
+.app-tab::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.app-tab[hidden] { display: none; }
+
+/* Today sets this on the Plan tab while the morning plan is still due. */
+.app-tab.is-due { color: var(--accent); }
+.app-tab.is-due::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* One glyph per appearance mode. The button carries data-mode. */
+.theme-icon g { display: none; }
+.theme-toggle[data-mode="system"] .theme-icon g[data-mode="system"],
+.theme-toggle[data-mode="light"] .theme-icon g[data-mode="light"],
+.theme-toggle[data-mode="dark"] .theme-icon g[data-mode="dark"] { display: inline; }
+
+/* Tab icons are for the phone bottom bar only. From 720px up the tabs are text only. */
+.app-tab-icon { display: none; }
+
+/* The morning plan flow is modal: the tab nav hides with the bar (apple-tokens.css hides the bar). */
+body:has(.morning:not([hidden])) .app-tabs { display: none; }
+
+/* Touch basics, every width. No visual change with a mouse. */
+* { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, select, input, textarea, [role="tab"],
+.app-tab, .status-pill, .task-row, .act-row, .sb-row, .bot-card, .org-node, .hustle-card { touch-action: manipulation; }
+
+/* Mid widths: drop the date pill so the bar stays on one row. */
+@media (min-width: 720px) and (max-width: 939px) {
+  .app-topbar-date { display: none; }
+  .app-tab { padding-inline: 9px; font-size: 13px; }
+}
+
+/* 720px and wider: the nav is a sibling of the header (see app.py render_topbar), drawn inside
+   the bar. It sticks at the same height as the bar and takes no room in the page flow: the
+   negative top margin lifts it into the bar and the bottom margin gives the lift back.
+   nav.js sets --app-tabs-shift so it sits exactly where it sat as a flex child of the header,
+   centered in the free space between the app name and the controls. 38px is the pill track:
+   32px tabs plus 3px padding top and bottom. */
+@media (min-width: 720px) {
+  .app-topbar-end { margin-left: auto; }
+  .app-topbar-name { min-width: 174px; }
+  .app-tabs {
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + (var(--topbar-h) - 38px) / 2);
+    z-index: 40;
+    box-sizing: border-box;
+    width: -webkit-fit-content;
+    width: fit-content;
+    height: 38px;
+    margin: calc((var(--topbar-h) + 38px) / -2) auto calc((var(--topbar-h) - 38px) / 2);
+    transform: translateX(var(--app-tabs-shift, 0px));
+  }
+}
+
+/* Zoom-safe fields on phones and touch screens: iOS zooms the page when a focused field is under 16px.
+   Page stylesheets repeat this for their own field classes, since those rules load later. */
+@media (max-width: 719px), (pointer: coarse) {
+  input, textarea, select { font-size: 16px; }
+  .drawer, .panel, .org-panel, .morning, dialog.copy-modal, #later-panel, #unparsed-panel {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Phones: a compact 48px frosted header (name, date, theme) and a frosted bottom tab bar. */
+@media (max-width: 719px) {
+  /* Safety net only. clip does not make body a scroll container, so sticky parts keep working. */
+  body {
+    overflow-x: clip;
+    /* Content always clears the fixed bottom tab bar. */
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px) + var(--s-4));
+  }
+  img, svg, table, pre { max-width: 100%; }
+
+  /* 16px page gutters that respect the notch and rounded corners. */
+  main.shell, div.shell, main.sb-shell {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
+  }
+  main.shell { max-width: calc(var(--measure) + 2 * var(--s-4)); }
+  main.hustle-shell { max-width: 100%; }
+
+  .app-topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    align-content: center;
+    column-gap: var(--s-3);
+    min-height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) max(var(--s-4), env(safe-area-inset-right, 0px)) 0 max(var(--s-4), env(safe-area-inset-left, 0px));
+  }
+  .app-topbar-name {
+    flex: 0 1 auto;
+    display: flex;
+    min-width: 0;
+    height: 48px;
+    line-height: 48px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-topbar-end { height: 48px; margin-left: auto; }
+
+  /* Bottom tab bar. The nav is a direct child of body, so position: fixed is the screen,
+     not the header (backdrop-filter on the header would trap it). */
+  .app-tabs {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    order: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    padding: 0 max(0px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(0px, env(safe-area-inset-left, 0px));
+    border-radius: 0;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 -1px 0 var(--separator), 0 -8px 28px #03251906;
+    overflow: visible;
+    scroll-snap-type: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transform: none;
+  }
+  .app-tab {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    min-height: var(--hit);
+    height: 56px;
+    padding: 0 2px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ink-3);
+    font-size: 11px;
+    font-weight: var(--w-medium);
+    line-height: 1.2;
+    scroll-snap-align: none;
+  }
+  .app-tab::after { inset: 0; }
+  .app-tab[aria-current="page"] {
+    background: none;
+    box-shadow: none;
+    color: var(--accent);
+    font-weight: 680;
+  }
+  .app-tab:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
+  .app-tab-icon { display: block; flex: none; width: 20px; height: 20px; }
+  .app-tab-icon { transform: scale(1.16); }
+  .app-tab[aria-current="page"] .app-tab-icon { stroke-width: 2.25; }
+  .app-tab[aria-current="page"]::after {
+    inset: 3px 2px; border-radius: 15px; background: var(--accent-soft); z-index: -1;
+    animation: rise var(--t-base) var(--ease-out);
+  }
+  .app-tab { isolation: isolate; gap: 5px; }
+
+  .app-tab-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  /* The "plan is due" dot sits at the top right of the icon instead of before the label. */
+  .app-tab.is-due { color: var(--accent); }
+  .app-tab.is-due::before {
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 8px);
+    margin: 0;
+  }
+
+  /* Sheets, drawers and the morning flow cover the tab bar, never sit behind it.
+     The page scripts set sheet-open on body while one is open. */
+  body.sheet-open .app-tabs { display: none; }
+
+  /* The toast sits just above the tab bar. */
+  .toast { bottom: calc(56px + env(safe-area-inset-bottom, 0px) + var(--s-4)); }
+}
+@media (max-width: 719px) and (prefers-reduced-transparency: reduce) {
+  .app-tabs {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface);
+  }
+}
+/* Smallest phones: five labels still fit. */
+@media (max-width: 359px) {
+  .app-topbar { column-gap: var(--s-2); }
+  .app-topbar-date { display: none; }
+  .app-tab-label { font-size: 10px; letter-spacing: -.025em; }
+  .app-tabs:has(.app-tab:nth-child(5)) { grid-template-columns: .9fr .86fr 1.08fr .96fr 1.2fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-tab { transition: color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
+}
+
+/* Shared segmented control (Bot team view switch, Activity type filter).
+   Same component as the top bar tabs, one size down the page. */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--sunken);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar { display: none; }
+.seg-btn {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--w-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn[aria-current="true"], .seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-topbar-tab);
+}
+.seg-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .seg-btn { min-height: 38px; }
+  .seg-btn::after { content: ""; position: absolute; inset: -3px 0; }
+}
+/* Phones: 44px segments for thumbs, no extended hit area needed. */
+@media (max-width: 719px) {
+  .seg-btn { min-height: var(--hit); }
+  .seg-btn::after { inset: 0; }
+}
+
+
+/* View switches share one selection indicator. */
+.view-switch.seg, .plan-shell .plan-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%;
+  gap: 0; padding: 3px; border-radius: 17px; background: var(--sunken);
+}
+.view-switch .seg-btn, .plan-shell .plan-tab {
+  min-height: 44px; border-radius: 14px; padding-inline: 3px; font-size: 14px;
+  transition: color var(--t-base), background var(--t-base), box-shadow var(--t-base);
+}
+.view-switch .seg-btn[aria-current="true"], .plan-shell .plan-tab[aria-selected="true"] {
+  background: var(--surface); color: var(--accent); box-shadow: var(--shadow-topbar-tab);
+}
+.view-switch .seg-btn:focus-visible { outline-offset: -3px; }
+@media (max-width: 719px) {
+  html { scroll-padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  body .app-topbar { gap: 6px; }
+  .app-topbar-name { gap: 7px; }
+  .app-topbar-date { font-size: 12px; }
+}
