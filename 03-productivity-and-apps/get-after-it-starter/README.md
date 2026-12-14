@@ -1,6 +1,6 @@
 # Get After It
 
-A small daily list and 13-week planner for one person. Python serves the pages and stores the list in SQLite. Everything needed for manual use comes with Python 3.10 or newer, including SQLite and access to the system time zone database.
+A small daily list, 13-week planner and read-only model scoreboard for one person. Python serves the pages and stores the list in SQLite. Everything needed for manual use comes with Python 3.10 or newer, including SQLite and access to the system time zone database.
 
 ## First run
 
@@ -24,6 +24,33 @@ On Linux you can use the same shell script and ignore the login agent. If you ne
 - **Plan** connects goals, weekly targets, and daily time blocks. Check off a linked target to complete its task.
 - **Intake** accepts notes from a [local bot](BOT_GUIDE.md). With the default empty model list, review unparsed notes yourself. The chat button copies task context, including notes, to the clipboard. Review it before pasting.
 
+## Model scoreboard
+
+The [Scoreboard](http://127.0.0.1:8787/scoreboard) tab is a read-only page for comparing AI models before you pick one for a job. It never calls a model or sends anything out. It shows:
+
+- **Picks by category** for coding, reasoning and research, with price per job.
+- **All models**, a table you can search, filter and sort by any column. Select a model for details and sources.
+- **Tier classes** (Flagship, Workhorse, Fast / cheap, Open / local, Free preview) so you can compare like with like.
+- **Five benchmark columns**: AA Index (general intelligence), BenchLM Coding, Terminal-Bench (autonomous engineering), BenchLM Agentic, and WebDev Elo (front-end design). A blank cell means no public score was found. Nothing is estimated.
+- **Routing table** (which model for which kind of work, with a fallback from a different provider) and a **changelog**.
+
+The page ships with **example data** in [sample_data/scoreboard/data.json](sample_data/scoreboard/data.json): a snapshot of public model facts from public leaderboards, copied on Dec 13, 2026, with a source link on every score and price. Prices and scores change often, so treat it as a starting point and check the links. A banner on the page says when you are looking at the example.
+
+### Use your own data
+
+1. Make a folder named `scoreboard` in your runtime folder (the folder set by `GAIL_HOME`, or this folder when it is not set) and copy the example file in as `data.json`.
+2. Edit the copy. Each model under `registry` needs a `name`, `provider`, `tier_class` (one of the ids under `tier_classes`) and, where known, prices per million tokens, `context_window` and a `bench_columns` entry per benchmark with a `value` and a `source` link. Add a model by copying an existing entry. Leave a score out when you cannot find it.
+3. Set `last_checked` to today, for example `2026-12-20, 9:00 AM ET`, and remove `example_data` (or set it to false) so the banner goes away. The page warns when `last_checked` is more than 36 hours old.
+4. Check the file, then reload the page. No restart is needed.
+
+```sh
+python3 scoreboard.py check
+```
+
+The check prints the model count, how many models have each benchmark, and any problem it finds. It exits with 1 when the file cannot be read.
+
+To refresh scores on a schedule, ask your assistant to open each benchmark page named under `benchmark_columns`, copy only numbers it can see on the page into `data.json`, run the check, and tell you what changed. Review the diff before you keep it. Keep real keys, account details and private notes out of this file.
+
 ## Storage and recovery
 
 Keep the app on a trusted, single-user machine. Anyone who can load the local page can use the list. Never forward the port. The database, inbox, exports, logs, settings, and backups can contain private information. Git ignores these files, but they still travel with a folder copy.
@@ -45,7 +72,9 @@ To recover, stop the server, preserve the current runtime folder, then decompres
 ```sh
 python3 -m py_compile *.py
 python3 -m unittest discover
+python3 -m pytest
+node --test tests/test_scoreboard_sort.js
 ./smoke.sh
 ```
 
-The smoke check uses temporary storage. It runs setup twice, verifies exports and recovery, and exercises the HTTP handler. The HTTP tests use a socket pair if the environment denies a loopback listener.
+`pytest` is optional (`python3 -m pip install pytest`). The sort-helper test needs Node.js and is skipped by the Python tests when Node is missing. The smoke check uses temporary storage. It runs setup twice, verifies exports and recovery, and exercises the HTTP handler. The HTTP tests use a socket pair if the environment denies a loopback listener.

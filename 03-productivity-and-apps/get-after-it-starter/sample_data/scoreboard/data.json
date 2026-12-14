@@ -1,0 +1,2014 @@
+{
+ "version": 1,
+ "version_label": "example-v1",
+ "generated_date": "2026-12-13",
+ "generated_time_et": null,
+ "last_checked": "2026-12-13",
+ "timezone": "America/New_York",
+ "example_data": true,
+ "example_note": "A snapshot of public model facts from public leaderboards, copied on Dec 13, 2026. Prices and scores change often. Check each source link before relying on a number, and replace this file with your own.",
+ "ranking_rule": {
+  "order": [
+   "quality",
+   "speed",
+   "price"
+  ],
+  "accuracy_outranks_cost": true,
+  "near_tie_threshold": "Treat scores within about 2 points as a tie and let price decide."
+ },
+ "tasks": {
+  "coding": {
+   "typical_job_assumption": "Illustrative job: 40K input and 8K output tokens at list price.",
+   "headline_pick": "Claude Fable 5.2 (xhigh/max)",
+   "value_pick": "GPT-6.2 Sol (max)",
+   "models": [
+    {
+     "model": "Claude Fable 5.2 (xhigh/max)",
+     "tier": "frontier",
+     "quality": {
+      "frontiercode_2_0_cognition": 50.2,
+      "frontiercode_2_0_aa": 48.8,
+      "terminal_bench_4_1": 61.6,
+      "swe_bench_pro_pct": 93.0,
+      "arena_webdev_elo": 1822
+     },
+     "speed": {
+      "output_tok_s": 113,
+      "ttfa_s": 219.8,
+      "aa_time_per_task_min": 40.5
+     },
+     "pricing": {
+      "input_per_1m": 8.0,
+      "output_per_1m": 40.0,
+      "cached_input_per_1m": 0.2,
+      "blended_3_1_per_1m": 16.0,
+      "typical_job_usd": 0.64,
+      "measured_rollout_usd": 17.73
+     },
+     "pick_rank": 1,
+     "perf_per_dollar_rank": 8,
+     "tag": "Known",
+     "sources": [
+      "https://cognition.com/frontiercode",
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2",
+      "https://arena.ai/leaderboard/code/webdev",
+      "https://assets.claude.com/a04aca860a54b7323e33f449706e9b43680e1346.pdf"
+     ]
+    },
+    {
+     "model": "Claude Opus 5.5 (max)",
+     "tier": "frontier",
+     "quality": {
+      "frontiercode_2_0_cognition": 47.3,
+      "frontiercode_2_0_aa": 46.9,
+      "terminal_bench_4_1": 59.1
+     },
+     "speed": {
+      "output_tok_s": 117,
+      "ttfa_s": 337.81,
+      "aa_time_per_task_min": 24.7
+     },
+     "pricing": {
+      "input_per_1m": 4.0,
+      "output_per_1m": 20.0,
+      "cached_input_per_1m": 0.2,
+      "blended_3_1_per_1m": 8.0,
+      "typical_job_usd": 0.32,
+      "measured_rollout_usd": 12.82
+     },
+     "pick_rank": 2,
+     "perf_per_dollar_rank": 7,
+     "tag": "Known",
+     "sources": [
+      "https://cognition.com/frontiercode",
+      "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-claude-opus-5-5",
+      "https://assets.claude.com/a04aca860a54b7323e33f449706e9b43680e1346.pdf"
+     ]
+    },
+    {
+     "model": "Gemini 4 Neon (high/xhigh)",
+     "tier": "frontier",
+     "quality": {
+      "frontiercode_2_0_cognition": 46.2,
+      "frontiercode_2_0_aa": 44.4,
+      "terminal_bench_4_1": 65.2,
+      "arena_webdev_elo": 1765
+     },
+     "speed": {
+      "output_tok_s": 92,
+      "ttfa_s": 60.05,
+      "aa_time_per_task_min": 25.6
+     },
+     "pricing": {
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0,
+      "cached_input_per_1m": 0.15,
+      "blended_3_1_per_1m": 6.0,
+      "typical_job_usd": 0.24,
+      "measured_rollout_usd": 4.38
+     },
+     "pick_rank": 3,
+     "perf_per_dollar_rank": 3,
+     "tag": "Known",
+     "sources": [
+      "https://cognition.com/frontiercode",
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "https://arena.ai/leaderboard/code/webdev"
+     ]
+    },
+    {
+     "model": "GPT-6.3 Astra (xhigh/max)",
+     "tier": "frontier",
+     "quality": {
+      "frontiercode_2_0_aa": 48.4,
+      "terminal_bench_4_1": 67.3,
+      "vals_code_migration_1_1": 89.6,
+      "frontiercode_2_0_cognition": 44.1,
+      "vendor_note": "FrontierCode-AA 2.0 48.4% ($7.78/task), Terminal-Bench 4.1 67.3% ($4.40/task) and Vals Code Migration v1.1 89.6% are from OpenAI's launch table (vendor-reported, Likely). Cognition FrontierCode 2.0 is independent: 44.1% score, 48.4% pass rate, $4.56 per rollout (Known, cognition.com/frontiercode fetched 2026-12-12).",
+      "cognition_pass_rate_pct": 48.4,
+      "cognition_output_tokens_k": 37.7
+     },
+     "speed": {
+      "output_tok_s_aa": 60,
+      "note": "AA output speed 60 tok/s (Known, artificialanalysis.ai/models/gpt-6-3-astra fetched 2026-12-12); earlier 'about 48 tok/s' was the GPT-6.2 Astra figure."
+     },
+     "pricing": {
+      "input_per_1m": 8.0,
+      "output_per_1m": 40.0,
+      "cached_input_per_1m": 0.4,
+      "blended_3_1_per_1m": 16.0,
+      "typical_job_usd": 0.64,
+      "vendor_frontiercode_aa_cost_per_task_usd": 7.78,
+      "vendor_terminal_bench_cost_per_task_usd": 4.4,
+      "measured_rollout_usd": 4.56,
+      "price_note": "Above 272K input tokens the whole request bills at $16 / $0.80 / $60 per 1M.",
+      "measured_rollout_source": "Cognition FrontierCode 2.0 mean cost per rollout at list API pricing (Known, 2026-12-12)"
+     },
+     "pick_rank": 4,
+     "perf_per_dollar_rank": 4,
+     "tag": "Known (release, price). Likely (vendor benchmarks and placement).",
+     "sources": [
+      "https://cognition.com/frontiercode",
+      "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+     ]
+    },
+    {
+     "model": "GPT-6.2 Sol (max)",
+     "tier": "frontier",
+     "quality": {
+      "frontiercode_2_0_cognition": 43.8,
+      "frontiercode_2_0_aa": 44.4,
+      "terminal_bench_4_1": 60.1,
+      "arena_webdev_elo": 1755
+     },
+     "speed": {
+      "output_tok_s": 67,
+      "ttfa_s": 105.86,
+      "aa_time_per_task_min": 10.0
+     },
+     "pricing": {
+      "input_per_1m": 2.0,
+      "output_per_1m": 10.0,
+      "cached_input_per_1m": 0.1,
+      "blended_3_1_per_1m": 4.0,
+      "typical_job_usd": 0.16,
+      "measured_rollout_usd": 1.29
+     },
+     "pick_rank": 6,
+     "perf_per_dollar_rank": 1,
+     "tag": "Known",
+     "sources": [
+      "https://cognition.com/frontiercode",
+      "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-claude-fable-5-2",
+      "https://developers.openai.com/api/docs/pricing"
+     ]
+    },
+    {
+     "model": "Gemini 4 Carbon (high)",
+     "tier": "frontier",
+     "quality": {
+      "frontiercode_2_0_cognition": 42.6,
+      "frontiercode_2_0_aa": 40.6,
+      "terminal_bench_4_1": 66.2
+     },
+     "speed": {
+      "output_tok_s": 54,
+      "ttfa_s": 73.3,
+      "aa_time_per_task_min": 38.1
+     },
+     "pricing": {
+      "input_per_1m": 4.0,
+      "output_per_1m": 20.0,
+      "cached_input_per_1m": 0.1,
+      "blended_3_1_per_1m": 8.0,
+      "typical_job_usd": 0.32,
+      "measured_rollout_usd": 5.06,
+      "price_change_note": "Booked at the Dec 1, 2026 list of $4/$20 per 1M (intro $2/$10 ended 2026-11-30), matching the registry and OpenRouter. Synthetic job cost computed at $4/$20.",
+      "perf_per_dollar_note": "Recomputed 2026-12-12 at the $4/$20 list: no model ranked below Carbon has equal or higher quality (or a score within the 2.0 near-tie band) and a lower job cost, so its relative position is unchanged (Known arithmetic). Rank numbers moved only where GPT-6.3 Astra was inserted."
+     },
+     "pick_rank": 7,
+     "perf_per_dollar_rank": 5,
+     "tag": "Known",
+     "sources": [
+      "https://cognition.com/frontiercode",
+      "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon",
+      "https://www.maximem.ai/blog/gemini-api-pricing-2026"
+     ]
+    }
+   ]
+  },
+  "reasoning": {
+   "typical_job_assumption": "Illustrative job: 40K input and 8K output tokens at list price.",
+   "headline_pick": "Claude Fable 5.2 (max)",
+   "value_pick": "GPT-6.2 Sol (max)",
+   "models": [
+    {
+     "model": "Claude Fable 5.2 (max)",
+     "tier": "frontier",
+     "quality": {
+      "aa_intelligence_index": 65,
+      "hle_diamond": 80.2,
+      "critpt_v2_hard": 76.5,
+      "arc_agi_2": 93.8,
+      "gpqa_diamond": 93.9
+     },
+     "speed": {
+      "output_tok_s": 113,
+      "ttfa_s": 219.8,
+      "aa_time_per_task_min": 40.5
+     },
+     "pricing": {
+      "input_per_1m": 8.0,
+      "output_per_1m": 40.0,
+      "blended_3_1_per_1m": 16.0,
+      "typical_job_usd": 0.52,
+      "aa_cost_per_task_usd": 26.54
+     },
+     "pick_rank": 1,
+     "perf_per_dollar_rank": 8,
+     "tag": "Known",
+     "sources": [
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2",
+      "https://arcprize.org/results",
+      "https://www.benchleader.com/compare/claude-fable-5-2-vs-gpt-6-2-astra"
+     ]
+    },
+    {
+     "model": "GPT-6.3 Astra (max)",
+     "tier": "frontier",
+     "quality": {
+      "aa_intelligence_index": 64,
+      "aa_rank_of_111": 2
+     },
+     "speed": {
+      "output_tok_s_aa": 60,
+      "aa_time_per_task_min": 12.5,
+      "note": "AA model page fetched 2026-12-12 (Known): 60 tok/s, 12.5 minutes per Intelligence Index task, 44.6k output tokens per task."
+     },
+     "pricing": {
+      "input_per_1m": 8.0,
+      "output_per_1m": 40.0,
+      "blended_3_1_per_1m": 16.0,
+      "typical_job_usd": 0.52,
+      "aa_cost_per_task_usd": 6.13
+     },
+     "pick_rank": 2,
+     "perf_per_dollar_rank": 4,
+     "tag": "Known (AA Index 64, $6.13 per task, 60 tok/s, price).",
+     "sources": [
+      "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "https://artificialanalysis.ai/leaderboards/models"
+     ]
+    },
+    {
+     "model": "Gemini 4 Neon (xhigh)",
+     "tier": "frontier",
+     "quality": {
+      "aa_intelligence_index": 62,
+      "hle_diamond": 71.3,
+      "critpt_v2_hard": 60.5,
+      "arc_agi_2": 93.8,
+      "gpqa_diamond": 96.3
+     },
+     "speed": {
+      "output_tok_s": 92,
+      "ttfa_s": 60.05,
+      "aa_time_per_task_min": 25.6
+     },
+     "pricing": {
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0,
+      "blended_3_1_per_1m": 6.0,
+      "typical_job_usd": 0.195,
+      "aa_cost_per_task_usd": 6.44
+     },
+     "pick_rank": 4,
+     "perf_per_dollar_rank": 5,
+     "tag": "Known",
+     "sources": [
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2",
+      "https://arcprize.org/results",
+      "https://www.benchleader.com/compare/gemini-4-argon-vs-gemini-4-neon"
+     ]
+    },
+    {
+     "model": "Gemini 4 Carbon (high)",
+     "tier": "frontier",
+     "quality": {
+      "aa_intelligence_index": 60,
+      "hle_diamond": 69.1,
+      "critpt_v2_hard": 69.0,
+      "arc_agi_2": 94.2
+     },
+     "speed": {
+      "output_tok_s": 54,
+      "ttfa_s": 73.3,
+      "aa_time_per_task_min": 38.1
+     },
+     "pricing": {
+      "input_per_1m": 4.0,
+      "output_per_1m": 20.0,
+      "blended_3_1_per_1m": 8.0,
+      "typical_job_usd": 0.26,
+      "aa_cost_per_task_usd": 7.76,
+      "price_change_note": "Booked at the Dec 1, 2026 list of $4/$20 per 1M (intro $2/$10 ended 2026-11-30), matching the registry and OpenRouter. Synthetic job cost computed at $4/$20.",
+      "perf_per_dollar_note": "Recomputed 2026-12-12 at the $4/$20 list: no model ranked below Carbon has equal or higher quality (or a score within the 2.0 near-tie band) and a lower job cost, so its relative position is unchanged (Known arithmetic). Rank numbers moved only where GPT-6.3 Astra was inserted."
+     },
+     "pick_rank": 5,
+     "perf_per_dollar_rank": 7,
+     "tag": "Known",
+     "sources": [
+      "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon",
+      "https://arcprize.org/results"
+     ]
+    },
+    {
+     "model": "Claude Opus 5.5 (max)",
+     "tier": "frontier",
+     "quality": {
+      "aa_intelligence_index": 59,
+      "hle_diamond": 67.9,
+      "critpt_v2_hard": 68.0,
+      "arc_agi_2": 93.3
+     },
+     "speed": {
+      "output_tok_s": 117,
+      "ttfa_s": 337.81,
+      "aa_time_per_task_min": 24.7
+     },
+     "pricing": {
+      "input_per_1m": 4.0,
+      "output_per_1m": 20.0,
+      "blended_3_1_per_1m": 8.0,
+      "typical_job_usd": 0.26,
+      "aa_cost_per_task_usd": 10.04
+     },
+     "pick_rank": 6,
+     "perf_per_dollar_rank": 9,
+     "tag": "Known",
+     "sources": [
+      "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-claude-opus-5-5",
+      "https://arcprize.org/results"
+     ]
+    },
+    {
+     "model": "GPT-6.2 Sol (max)",
+     "tier": "frontier",
+     "quality": {
+      "aa_intelligence_index": 57,
+      "hle_diamond": 64.0,
+      "critpt_v2_hard": 62.5,
+      "arc_agi_2": 95.8
+     },
+     "speed": {
+      "output_tok_s": 67,
+      "ttfa_s": 105.86,
+      "aa_time_per_task_min": 10.0
+     },
+     "pricing": {
+      "input_per_1m": 2.0,
+      "output_per_1m": 10.0,
+      "blended_3_1_per_1m": 4.0,
+      "typical_job_usd": 0.13,
+      "aa_cost_per_task_usd": 1.01
+     },
+     "pick_rank": 7,
+     "perf_per_dollar_rank": 1,
+     "tag": "Known",
+     "sources": [
+      "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-claude-fable-5-2",
+      "https://arcprize.org/results"
+     ]
+    }
+   ]
+  },
+  "research": {
+   "typical_job_assumption": "Illustrative job: 40K input and 8K output tokens at list price.",
+   "headline_pick": "Gemini 4 Neon (xhigh)",
+   "value_pick": "Gemini 4 Neon (xhigh)",
+   "models": [
+    {
+     "model": "Gemini 4 Neon (xhigh)",
+     "tier": "frontier",
+     "quality": {
+      "benchlm_search": 92.0,
+      "benchlm_evidence": "Supported (2 sources, BenchLM Search as of 2026-12-08; was 91.9 on the 2026-12-06 board)",
+      "aa_omniscience_v1_1": 55,
+      "livebench_research": 94.5,
+      "benchlm_previous": 91.9
+     },
+     "speed": {
+      "output_tok_s": 92,
+      "ttfa_s": 60.05
+     },
+     "pricing": {
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0,
+      "blended_3_1_per_1m": 6.0,
+      "typical_job_usd": 0.33
+     },
+     "pick_rank": 1,
+     "perf_per_dollar_rank": 2,
+     "tag": "Likely",
+     "sources": [
+      "https://benchlm.ai/leaderboards/search",
+      "https://www.benchleader.com/compare/gemini-4-argon-vs-gemini-4-neon",
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2"
+     ]
+    },
+    {
+     "model": "Claude Fable 5.2 (max)",
+     "tier": "frontier",
+     "quality": {
+      "benchlm_search": 86.3,
+      "benchlm_evidence": "Supported (4 sources, BenchLM Search as of 2026-12-08; was 86.0)",
+      "vals_web_search": 52.26,
+      "aa_omniscience_v1_1": 67,
+      "livebench_research": 94.5,
+      "benchlm_previous": 86.0
+     },
+     "speed": {
+      "output_tok_s": 113,
+      "ttfa_s": 219.8
+     },
+     "pricing": {
+      "input_per_1m": 8.0,
+      "output_per_1m": 40.0,
+      "blended_3_1_per_1m": 16.0,
+      "typical_job_usd": 0.88,
+      "vals_measured_cost_usd": 7.16
+     },
+     "pick_rank": 3,
+     "perf_per_dollar_rank": 8,
+     "tag": "Known",
+     "sources": [
+      "https://benchlm.ai/leaderboards/search",
+      "https://www.vals.ai/benchmarks/web_search",
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2"
+     ]
+    },
+    {
+     "model": "Gemini 4 Carbon (high)",
+     "tier": "frontier",
+     "quality": {
+      "benchlm_search": 83.5,
+      "benchlm_evidence": "Supported (4 sources, BenchLM Search as of 2026-12-08; was 83.2)",
+      "aa_omniscience_v1_1": 54,
+      "benchlm_previous": 83.2
+     },
+     "speed": {
+      "output_tok_s": 54,
+      "ttfa_s": 73.3
+     },
+     "pricing": {
+      "input_per_1m": 4.0,
+      "output_per_1m": 20.0,
+      "blended_3_1_per_1m": 8.0,
+      "typical_job_usd": 0.44,
+      "price_change_note": "Booked at the Dec 1, 2026 list of $4/$20 per 1M (intro $2/$10 ended 2026-11-30), matching the registry and OpenRouter. Synthetic job cost computed at $4/$20.",
+      "perf_per_dollar_note": "Recomputed 2026-12-12 at the $4/$20 list: no model ranked below Carbon has equal or higher quality (or a score within the 2.0 near-tie band) and a lower job cost, so its relative position is unchanged (Known arithmetic). Rank numbers moved only where GPT-6.3 Astra was inserted."
+     },
+     "pick_rank": 4,
+     "perf_per_dollar_rank": 3,
+     "tag": "Known",
+     "sources": [
+      "https://benchlm.ai/leaderboards/search",
+      "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
+     ]
+    },
+    {
+     "model": "Claude Opus 5.5 (+Parallel Fast)",
+     "tier": "frontier",
+     "quality": {
+      "benchlm_search": 76.5,
+      "benchlm_evidence": "Supported (5 sources, BenchLM Search as of 2026-12-08; was 76.3)",
+      "vals_web_search": 57.54,
+      "aa_omniscience_v1_1": 48,
+      "benchlm_previous": 76.3
+     },
+     "speed": {
+      "output_tok_s": 117,
+      "ttfa_s": 337.81
+     },
+     "pricing": {
+      "input_per_1m": 4.0,
+      "output_per_1m": 20.0,
+      "blended_3_1_per_1m": 8.0,
+      "typical_job_usd": 0.44,
+      "vals_measured_cost_usd": 2.27
+     },
+     "pick_rank": 5,
+     "perf_per_dollar_rank": 5,
+     "tag": "Known",
+     "sources": [
+      "https://www.vals.ai/benchmarks/web_search",
+      "https://benchlm.ai/leaderboards/search"
+     ]
+    },
+    {
+     "model": "Kimi K3.1 Pro",
+     "tier": "open_hosted",
+     "quality": {
+      "benchlm_search": 67.9,
+      "benchlm_evidence": "Supported (4 sources)",
+      "browsecomp": 92.1,
+      "aa_omniscience_v1_1": 30
+     },
+     "speed": {
+      "output_tok_s": 35,
+      "ttfa_s": 155.6
+     },
+     "pricing": {
+      "input_per_1m": 0.24,
+      "output_per_1m": 8.4,
+      "blended_3_1_per_1m": 2.28,
+      "typical_job_usd": 0.0696
+     },
+     "pick_rank": 8,
+     "perf_per_dollar_rank": 6,
+     "tag": "Known",
+     "sources": [
+      "https://aicost.tools/benchmarks/browsecomp/",
+      "https://benchlm.ai/leaderboards/search",
+      "https://prices.branolabs.com/providers/openrouter"
+     ]
+    },
+    {
+     "model": "DeepSeek V4.1 Flash 1017",
+     "tier": "open_hosted",
+     "quality": {
+      "benchlm_search": 68.1,
+      "benchlm_evidence": "Supported (3 sources)",
+      "aa_omniscience_v1_1": 1
+     },
+     "speed": {
+      "output_tok_s": 170,
+      "ttfa_s": 45.95
+     },
+     "pricing": {
+      "input_per_1m": 0.15,
+      "output_per_1m": 0.6,
+      "blended_3_1_per_1m": 0.2625,
+      "typical_job_usd": 0.0156,
+      "price_source": "https://openrouter.ai/api/v1/models (retrieved 2026-11-25; v2 correction from v1 $0.14/$0.42)"
+     },
+     "pick_rank": 9,
+     "perf_per_dollar_rank": 4,
+     "tag": "Known",
+     "sources": [
+      "https://benchlm.ai/leaderboards/search",
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-deepseek-v4-1-flash-1017"
+     ]
+    }
+   ],
+   "open_pick": "Kimi K3.1 Pro"
+  }
+ },
+ "routing_table": [
+  {
+   "task_type": "Hard coding or design work",
+   "primary_model": "A flagship model",
+   "fallback": "A flagship from a different provider",
+   "local_option": "A large open-weight model on your own computer",
+   "why": "Accuracy matters more than cost here. Keep a second provider ready so work continues if one goes offline.",
+   "tag": "Example"
+  },
+  {
+   "task_type": "Everyday drafting and summaries",
+   "primary_model": "A workhorse model",
+   "fallback": "A fast / cheap model",
+   "local_option": "A mid-size open-weight model",
+   "why": "Workhorse models are good enough for most writing at a fraction of flagship cost.",
+   "tag": "Example"
+  },
+  {
+   "task_type": "High-volume, low-stakes batches",
+   "primary_model": "A fast / cheap model",
+   "fallback": "A different fast / cheap model",
+   "local_option": "A small open-weight model",
+   "why": "Per-token price dominates when you run thousands of calls.",
+   "tag": "Example"
+  },
+  {
+   "task_type": "Anything private",
+   "primary_model": "A model you run locally",
+   "fallback": "A provider whose data terms you have read and accepted",
+   "local_option": "Same as primary",
+   "why": "Keep sensitive text on your own machine unless you have reviewed the provider's terms.",
+   "tag": "Example"
+  }
+ ],
+ "changelog": [
+  {
+   "version": "example-v1",
+   "date": "2026-12-13",
+   "notes": "First example snapshot: 19 public models, five benchmark columns (AA Index, BenchLM Coding, Terminal-Bench, BenchLM Agentic, WebDev Elo), tier classes and a short example routing table."
+  }
+ ],
+ "benchmark_columns": [
+  {
+   "key": "aa_index",
+   "label": "AA Index",
+   "title": "Artificial Analysis Intelligence Index",
+   "measures": "Artificial Analysis Intelligence Index, 0 to 100. A blend of reasoning, coding, science and agent evals run by Artificial Analysis. Higher is better.",
+   "why": "Kept as the one general intelligence yardstick that is run independently.",
+   "source": "https://artificialanalysis.ai/leaderboards/models",
+   "scale": "0-100",
+   "unit": "",
+   "decimals": 1
+  },
+  {
+   "key": "benchlm_coding",
+   "label": "Coding",
+   "title": "BenchLM Coding score",
+   "measures": "BenchLM weighted Coding score, 0 to 100. Calibrated blend of repo-level coding tests (SWE-bench Pro, LiveCodeBench Pro, FrontierSWE, CursorBench, Bug Hunt and others). Higher is better.",
+   "why": "Coding is the most common workload for many users. BenchLM combines many coding tests into one comparable score.",
+   "source": "https://benchlm.ai/coding",
+   "scale": "0-100",
+   "unit": "",
+   "decimals": 1
+  },
+  {
+   "key": "terminal_bench",
+   "label": "Terminal-Bench",
+   "title": "Terminal-Bench 4.1",
+   "measures": "Terminal-Bench 4.1 resolution rate, percent. Share of 66 hard software engineering tasks an agent finishes end to end in a real terminal. Best agent setup per model. Higher is better.",
+   "why": "Engineering: the official leaderboard for autonomous software engineering work, with wide official coverage.",
+   "source": "https://www.tbench.ai/leaderboard",
+   "scale": "percent",
+   "unit": "%",
+   "decimals": 1
+  },
+  {
+   "key": "benchlm_agentic",
+   "label": "Agentic",
+   "title": "BenchLM Agentic score",
+   "measures": "BenchLM weighted Agentic score, 0 to 100. Calibrated blend of tool use, browsing, computer use and long-running task tests (Terminal-Bench, BrowseComp, OSWorld, MCP Atlas, Toolathlon, tau-bench and others). Higher is better.",
+   "why": "Agentic work: tool use and long-horizon tasks, which the bot team depends on.",
+   "source": "https://benchlm.ai/agentic",
+   "scale": "0-100",
+   "unit": "",
+   "decimals": 1
+  },
+  {
+   "key": "webdev_elo",
+   "label": "WebDev Elo",
+   "title": "WebDev Arena rating",
+   "measures": "Code Arena WebDev rating from LMArena. Elo style score from blinded human votes on web apps and UIs that models build. Higher is better. Only the models LMArena lists on its public page have a value.",
+   "why": "Design and front-end UI: the official human preference leaderboard for building web interfaces.",
+   "source": "https://lmarena.ai/leaderboard/webdev",
+   "scale": "Elo",
+   "unit": "",
+   "decimals": 0
+  }
+ ],
+ "benchmark_columns_note": "Values are copied from the linked public pages. A blank cell means no published score was found. Nothing is estimated.",
+ "tier_classes": [
+  {
+   "id": "flagship",
+   "label": "Flagship",
+   "blurb": "Maximum reasoning for the hardest work."
+  },
+  {
+   "id": "workhorse",
+   "label": "Workhorse",
+   "blurb": "Balanced daily driver, the default for most jobs."
+  },
+  {
+   "id": "fast",
+   "label": "Fast / cheap",
+   "blurb": "Low cost and low latency for high-volume work."
+  },
+  {
+   "id": "open_local",
+   "label": "Open / local",
+   "blurb": "Open-weight models, hosted or run on your own computer."
+  },
+  {
+   "id": "free",
+   "label": "Free preview",
+   "blurb": "Free preview endpoints. Public data only; may change or vanish."
+  }
+ ],
+ "registry": [
+  {
+   "key": "claude-fable-5.2",
+   "name": "Claude Fable 5.2",
+   "provider": "Anthropic",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (Anthropic Commercial Terms)",
+   "input_per_1m": 8.0,
+   "output_per_1m": 40.0,
+   "context_window": 1000000,
+   "price_source": "https://assets.claude.com/a04aca860a54b7323e33f449706e9b43680e1346.pdf",
+   "coding_frontiercode_2_0": 48.8,
+   "coding_terminal_bench_4_1": 61.6,
+   "reasoning_aa_intelligence_index": 64.8,
+   "reasoning_hle_diamond": 80.2,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 83.3,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 113,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Anthropic flagship reasoning and agentic coding model.",
+   "best_use": "Hardest coding and reasoning where accuracy beats cost.",
+   "tag": "Known",
+   "tier_class": "flagship",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "tier_class_basis": "Anthropic: for demanding reasoning and long-horizon agentic work.",
+   "extra_benchmarks": {
+    "swe_bench_pro": {
+     "value": 93.0,
+     "who_ran": "Reported by Anthropic",
+     "source": "https://benchlm.ai/benchmarks/swe-bench-pro",
+     "date": "2026-12-13",
+     "tag": "Known"
+    }
+   },
+   "bench_columns": {
+    "aa_index": {
+     "value": 64.8,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 92.3,
+     "source": "https://benchlm.ai/models/claude-fable-5-2",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 3,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 92.8,
+     "source": "https://benchlm.ai/models/claude-fable-5-2",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 1,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 65.8,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 3,
+     "agent": "Claude Code",
+     "config": "Fable 5.2(max)"
+    },
+    "webdev_elo": {
+     "value": 1817,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "Claude Fable 5.2 (xHigh)"
+    }
+   }
+  },
+  {
+   "key": "claude-opus-5.5",
+   "name": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (Anthropic Commercial Terms)",
+   "input_per_1m": 4.0,
+   "output_per_1m": 20.0,
+   "context_window": 1000000,
+   "price_source": "https://assets.claude.com/a04aca860a54b7323e33f449706e9b43680e1346.pdf",
+   "coding_frontiercode_2_0": 46.9,
+   "coding_terminal_bench_4_1": 59.1,
+   "reasoning_aa_intelligence_index": 59.1,
+   "reasoning_hle_diamond": 67.9,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 84.7,
+   "vision_mmmu_pro": 87.7,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 117,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Anthropic high tier, fast and strong on long documents and web research.",
+   "best_use": "Long documents, web research, second-opinion coding.",
+   "tag": "Known",
+   "tier_class": "workhorse",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "tier_class_basis": "Anthropic: start here for most workloads; long-running agentic coding.",
+   "extra_benchmarks": {
+    "swe_bench_pro": {
+     "value": 89.9,
+     "who_ran": "Reported by Anthropic",
+     "source": "https://benchlm.ai/benchmarks/swe-bench-pro",
+     "date": "2026-12-13",
+     "tag": "Known"
+    }
+   },
+   "bench_columns": {
+    "aa_index": {
+     "value": 59.1,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 87.5,
+     "source": "https://benchlm.ai/models/claude-opus-5-5",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 6,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 87.0,
+     "source": "https://benchlm.ai/models/claude-opus-5-5",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 7,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 65.8,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 3,
+     "agent": "Claude Code",
+     "config": "Opus 5.5(max)"
+    },
+    "webdev_elo": {
+     "value": 1818,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "Claude Opus 5.5 (Max)"
+    }
+   }
+  },
+  {
+   "key": "claude-sonnet-5.5",
+   "name": "Claude Sonnet 5.5",
+   "provider": "Anthropic",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (Anthropic Commercial Terms)",
+   "input_per_1m": 2.0,
+   "output_per_1m": 10.0,
+   "context_window": 1000000,
+   "price_source": "https://assets.claude.com/a04aca860a54b7323e33f449706e9b43680e1346.pdf",
+   "coding_frontiercode_2_0": 41.9,
+   "coding_terminal_bench_4_1": 65.2,
+   "reasoning_aa_intelligence_index": 54.7,
+   "reasoning_hle_diamond": 53.3,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 82.7,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 155,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Anthropic mid tier, the fastest of its large models.",
+   "best_use": "High-volume agentic coding when a flagship is overkill.",
+   "tag": "Known",
+   "tier_class": "workhorse",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "tier_class_basis": "Anthropic: the best combination of speed and intelligence.",
+   "extra_benchmarks": {
+    "swe_bench_pro": {
+     "value": 81.3,
+     "who_ran": "Reported by Anthropic",
+     "source": "https://benchlm.ai/benchmarks/swe-bench-pro",
+     "date": "2026-12-13",
+     "tag": "Known"
+    }
+   },
+   "bench_columns": {
+    "aa_index": {
+     "value": 54.7,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 86.0,
+     "source": "https://benchlm.ai/models/claude-sonnet-5-5",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 7,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 81.7,
+     "source": "https://benchlm.ai/models/claude-sonnet-5-5",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 13,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 63.9,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 6,
+     "agent": "Claude Code",
+     "config": "Sonnet 5.5(max)"
+    },
+    "webdev_elo": {
+     "value": 1771,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "Claude Sonnet 5.5 (xHigh)"
+    }
+   }
+  },
+  {
+   "key": "claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (Anthropic Commercial Terms)",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.5,
+   "context_window": 1000000,
+   "price_source": "https://assets.claude.com/a04aca860a54b7323e33f449706e9b43680e1346.pdf",
+   "coding_frontiercode_2_0": 34.9,
+   "coding_terminal_bench_4_1": 33.3,
+   "reasoning_aa_intelligence_index": 36.5,
+   "reasoning_hle_diamond": 29.6,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 82.7,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 259,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Anthropic small, fast model.",
+   "best_use": "Cheap sub-agents, triage and extraction.",
+   "tag": "Known",
+   "tier_class": "fast",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "tier_class_basis": "Anthropic: high-volume, latency-sensitive tasks; fastest.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 36.5,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 66.8,
+     "source": "https://benchlm.ai/models/claude-haiku-5-5",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 36,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 68.3,
+     "source": "https://benchlm.ai/models/claude-haiku-5-5",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 28,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 40.0,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 25,
+     "agent": "Claude Code",
+     "config": "Haiku 5.5(max)"
+    }
+   }
+  },
+  {
+   "key": "gpt-6.3-astra",
+   "name": "GPT-6.3 Astra",
+   "provider": "OpenAI",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (OpenAI terms)",
+   "input_per_1m": 8.0,
+   "output_per_1m": 40.0,
+   "context_window": 1050000,
+   "price_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+   "coding_frontiercode_2_0": null,
+   "coding_terminal_bench_4_1": null,
+   "reasoning_aa_intelligence_index": 64.0,
+   "reasoning_hle_diamond": null,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": null,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 60,
+   "benchmark_sources": [
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "https://cognition.com/frontiercode"
+   ],
+   "benchmark_date": "2026-12-12",
+   "description": "OpenAI flagship released Dec 11, 2026, with native audio and video understanding and computer use.",
+   "best_use": "Showcase web and mobile UI work, agentic coding and migrations.",
+   "tag": "Known (release, price). Likely (vendor benchmarks and placement).",
+   "tier_class": "flagship",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://platform.openai.com/docs/models",
+   "tier_class_basis": "OpenAI: our flagship model for your hardest projects.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 64.0,
+     "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+     "date": "2026-12-12",
+     "tag": "Known"
+    },
+    "terminal_bench": {
+     "value": 68.2,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 2,
+     "agent": "Codex",
+     "config": "GPT-6.3 Astra(max)"
+    },
+    "webdev_elo": {
+     "value": 1951,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "GPT-6.3 Astra (Max)"
+    }
+   }
+  },
+  {
+   "key": "gpt-6.2-sol",
+   "name": "GPT-6.2 Sol",
+   "provider": "OpenAI",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (OpenAI terms)",
+   "input_per_1m": 2.0,
+   "output_per_1m": 10.0,
+   "context_window": 1050000,
+   "price_source": "https://developers.openai.com/api/docs/pricing",
+   "coding_frontiercode_2_0": 44.4,
+   "coding_terminal_bench_4_1": 60.1,
+   "reasoning_aa_intelligence_index": 57.3,
+   "reasoning_hle_diamond": 64.0,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": null,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 67,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "OpenAI mid tier, token-efficient.",
+   "best_use": "Strong performance per dollar for coding and reasoning.",
+   "tag": "Known",
+   "tier_class": "workhorse",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://platform.openai.com/docs/models",
+   "tier_class_basis": "OpenAI: go-to model for everyday work, balancing intelligence and cost.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 57.3,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 82.5,
+     "source": "https://benchlm.ai/models/gpt-6-2-sol",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 8,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 86.8,
+     "source": "https://benchlm.ai/models/gpt-6-2-sol",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 8,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 61.5,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 8,
+     "agent": "Codex",
+     "config": "GPT-6.2 Sol(max)"
+    },
+    "webdev_elo": {
+     "value": 1754,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "GPT-6.2 Sol (Max)"
+    }
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (OpenAI terms)",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.5,
+   "context_window": 1050000,
+   "price_source": "https://openrouter.ai/api/v1/models",
+   "coding_frontiercode_2_0": 25.2,
+   "coding_terminal_bench_4_1": 12.6,
+   "reasoning_aa_intelligence_index": 27.9,
+   "reasoning_hle_diamond": 22.2,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 83.3,
+   "vision_mmmu_pro": 79.7,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 118,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "OpenAI fast, cheap model.",
+   "best_use": "Classification, chat and high-volume light agents.",
+   "tag": "Known",
+   "tier_class": "fast",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://platform.openai.com/docs/models",
+   "tier_class_basis": "OpenAI: our most efficient model for focused, high-volume tasks.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 27.9,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 62.5,
+     "source": "https://benchlm.ai/models/gpt-6-luna",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 48,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 63.5,
+     "source": "https://benchlm.ai/models/gpt-6-luna",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 46,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 15.2,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 45,
+     "agent": "Codex",
+     "config": "GPT-6 Luna(max)"
+    }
+   }
+  },
+  {
+   "key": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "provider": "Google",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (Gemini API terms)",
+   "input_per_1m": 4.0,
+   "output_per_1m": 20.0,
+   "context_window": 1048576,
+   "price_source": "https://aistudio.google.com/docs/pricing",
+   "coding_frontiercode_2_0": 40.6,
+   "coding_terminal_bench_4_1": 66.2,
+   "reasoning_aa_intelligence_index": 60.1,
+   "reasoning_hle_diamond": 69.1,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": null,
+   "vision_mmmu_pro": 89.2,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 54,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Google multimodal model with native audio and video input.",
+   "best_use": "Vision and mixed media work.",
+   "tag": "Known",
+   "tier_class": "flagship",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://ai.google.dev/gemini-api/docs/models/gemini",
+   "tier_class_basis": "Google: our strongest reasoning model.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 60.1,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 91.8,
+     "source": "https://benchlm.ai/models/gemini-4-carbon",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 4,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 88.7,
+     "source": "https://benchlm.ai/models/gemini-4-carbon",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 5,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 64.5,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 5,
+     "agent": "Antigravity CLI",
+     "config": "Gemini 4 Carbon(high)"
+    },
+    "webdev_elo": {
+     "value": 1759,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "Gemini 4 Carbon (High)"
+    }
+   }
+  },
+  {
+   "key": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "provider": "Google",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (Gemini API terms)",
+   "input_per_1m": 3.0,
+   "output_per_1m": 15.0,
+   "context_window": 1048576,
+   "price_source": "https://www.maximem.ai/blog/gemini-api-pricing-2026",
+   "coding_frontiercode_2_0": 44.4,
+   "coding_terminal_bench_4_1": 65.2,
+   "reasoning_aa_intelligence_index": 61.5,
+   "reasoning_hle_diamond": 71.3,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": null,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 92,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Google frontier workhorse model.",
+   "best_use": "Coding fallback, PDF reasoning and web research.",
+   "tag": "Known",
+   "tier_class": "workhorse",
+   "tier_class_tag": "Likely",
+   "tier_class_source": "https://ai.google.dev/gemini-api/docs/models/gemini",
+   "tier_class_basis": "Google: frontier-level intelligence with fast end-to-end completion.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 61.5,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 92.4,
+     "source": "https://benchlm.ai/models/gemini-4-neon",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 2,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 92.3,
+     "source": "https://benchlm.ai/models/gemini-4-neon",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 4,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 61.2,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 9,
+     "agent": "Antigravity CLI",
+     "config": "Gemini 4 Neon(xhigh)"
+    },
+    "webdev_elo": {
+     "value": 1757,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "Gemini 4 Neon (xHigh)"
+    }
+   }
+  },
+  {
+   "key": "gemini-3.8-flash",
+   "name": "Gemini 3.8 Flash",
+   "provider": "Google",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (Gemini API terms)",
+   "input_per_1m": 0.75,
+   "output_per_1m": 3.75,
+   "context_window": null,
+   "price_source": "https://www.maximem.ai/blog/gemini-api-pricing-2026",
+   "coding_frontiercode_2_0": null,
+   "coding_terminal_bench_4_1": null,
+   "reasoning_aa_intelligence_index": null,
+   "reasoning_hle_diamond": null,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 81.3,
+   "vision_mmmu_pro": 85.6,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": null,
+   "benchmark_sources": [
+    "https://benchgap.net/b/aa-mmmu-pro/current",
+    "https://benchlm.ai/benchmarks/lcr"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Google budget multimodal model.",
+   "best_use": "Bulk vision and long-document extraction.",
+   "tag": "Known",
+   "tier_class": "fast",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://ai.google.dev/gemini-api/docs/models/gemini",
+   "tier_class_basis": "Google: previous-generation Flash model.",
+   "bench_columns": {
+    "benchlm_coding": {
+     "value": 65.2,
+     "source": "https://benchlm.ai/models/gemini-3-8-flash",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 40,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 66.1,
+     "source": "https://benchlm.ai/models/gemini-3-8-flash",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 34,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 18.2,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 42,
+     "agent": "mini-SWE-agent",
+     "config": "Gemini 3.8 Flash(high)"
+    }
+   }
+  },
+  {
+   "key": "grok-4.7",
+   "name": "Grok 4.7",
+   "provider": "xAI",
+   "group": "frontier",
+   "weights": "closed",
+   "license": "Proprietary (xAI terms)",
+   "input_per_1m": 2.0,
+   "output_per_1m": 6.0,
+   "context_window": 500000,
+   "price_source": "https://docs.x.ai/docs/models",
+   "coding_frontiercode_2_0": 28.9,
+   "coding_terminal_bench_4_1": 24.2,
+   "reasoning_aa_intelligence_index": 35.4,
+   "reasoning_hle_diamond": 23.2,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 76.7,
+   "vision_mmmu_pro": 78.2,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 77,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models",
+    "https://media.x.ai/v1/website/4p7card-5eccc980.pdf",
+    "https://x.ai/news/grok-4-7",
+    "https://snorkel.ai/blog/grok-4-7-on-senior-swe-bench-strong-pass3-cheaper-cost/"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "xAI flagship, released 2026-09-21.",
+   "best_use": "Cheap long-running agent loops where retries are fine.",
+   "tag": "Known",
+   "tier_class": "flagship",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://docs.x.ai/docs/models",
+   "tier_class_basis": "xAI: our flagship model for code and everything else.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 35.4,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "terminal_bench": {
+     "value": 38.8,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 26,
+     "agent": "Grok Build",
+     "config": "Grok 4.7(xhigh)"
+    }
+   }
+  },
+  {
+   "key": "mistral-large-4",
+   "name": "Mistral Large 4",
+   "provider": "Mistral",
+   "group": "frontier",
+   "weights": "open",
+   "license": "Custom Mistral license (HF tag 'other')",
+   "input_per_1m": 0.7,
+   "output_per_1m": 2.1,
+   "context_window": 1048576,
+   "price_source": "https://openrouter.ai/api/v1/models",
+   "coding_frontiercode_2_0": 15.0,
+   "coding_terminal_bench_4_1": 24.7,
+   "reasoning_aa_intelligence_index": 26.1,
+   "reasoning_hle_diamond": 17.3,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": null,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 86,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Mistral open-weight flagship, 1T total parameters with 52B active.",
+   "best_use": "Workloads that need open weights and EU jurisdiction.",
+   "tag": "Known",
+   "tier_class": "open_local",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "tier_class_basis": "Open weights. Mistral calls it its most capable model (flagship tier).",
+   "bench_columns": {
+    "aa_index": {
+     "value": 26.1,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 61.3,
+     "source": "https://benchlm.ai/models/mistral-large-4",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 53,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 54.7,
+     "source": "https://benchlm.ai/models/mistral-large-4",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 84,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 27.6,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 33,
+     "agent": "Claude Code",
+     "config": "Mistral Large 4(max)"
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-1017",
+   "name": "DeepSeek V4.1 Flash 1017",
+   "provider": "DeepSeek",
+   "group": "open",
+   "weights": "open",
+   "license": "MIT",
+   "input_per_1m": 0.15,
+   "output_per_1m": 0.6,
+   "context_window": 1048576,
+   "price_source": "https://openrouter.ai/api/v1/models",
+   "coding_frontiercode_2_0": 28.2,
+   "coding_terminal_bench_4_1": 32.3,
+   "reasoning_aa_intelligence_index": 32.4,
+   "reasoning_hle_diamond": 25.3,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 82.7,
+   "vision_mmmu_pro": 80.6,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 170,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Sparse mixture-of-experts open model with 1M context, popular on OpenRouter.",
+   "best_use": "Bulk, cheap coding and agent work.",
+   "tag": "Known",
+   "tier_class": "open_local",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tier_class_basis": "Open weights, hosted by third parties.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 32.4,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 78.7,
+     "source": "https://benchlm.ai/models/deepseek-v4-1-flash-1017",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 16,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 68.6,
+     "source": "https://benchlm.ai/models/deepseek-v4-1-flash-1017",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 27,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 38.5,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 27,
+     "agent": "Claude Code",
+     "config": "DeepSeek V4.1 Flash 1017(max)"
+    }
+   }
+  },
+  {
+   "key": "glm-5.3",
+   "name": "GLM 5.3",
+   "provider": "Z.ai",
+   "group": "open",
+   "weights": "open",
+   "license": "GLM-5.3 license (custom)",
+   "input_per_1m": 0.0699,
+   "output_per_1m": 1.4,
+   "context_window": 1048576,
+   "price_source": "https://openrouter.ai/api/v1/models",
+   "coding_frontiercode_2_0": 21.6,
+   "coding_terminal_bench_4_1": 40.9,
+   "reasoning_aa_intelligence_index": 31.6,
+   "reasoning_hle_diamond": 17.9,
+   "reasoning_gpqa_diamond": 91.7,
+   "long_context_aa_lcr": 79.7,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": 50.3,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 71,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Z.ai large open reasoning model for software engineering and long-horizon agents.",
+   "best_use": "Open-weight coding agents.",
+   "tag": "Known",
+   "tier_class": "open_local",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://huggingface.co/zai-org/GLM-5.3",
+   "tier_class_basis": "Open weights, hosted by third parties.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 31.6,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 63.0,
+     "source": "https://benchlm.ai/models/glm-5-3",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 47,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 62.7,
+     "source": "https://benchlm.ai/models/glm-5-3",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 49,
+     "of": 188,
+     "evidence": "Mixed sources"
+    },
+    "terminal_bench": {
+     "value": 41.2,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 24,
+     "agent": "Claude Code",
+     "config": "GLM-5.3(max)"
+    }
+   }
+  },
+  {
+   "key": "kimi-k3.1-pro",
+   "name": "Kimi K3.1 Pro",
+   "provider": "Moonshot AI",
+   "group": "open",
+   "weights": "open",
+   "license": "Kimi K3.1 Pro license (custom)",
+   "input_per_1m": 2.0,
+   "output_per_1m": 10.0,
+   "context_window": 1048576,
+   "price_source": "https://artificialanalysis.ai/leaderboards/models",
+   "coding_frontiercode_2_0": 25.5,
+   "coding_terminal_bench_4_1": 68.2,
+   "reasoning_aa_intelligence_index": 46.6,
+   "reasoning_hle_diamond": 37.3,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": 86.3,
+   "vision_mmmu_pro": 83.9,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 35,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Moonshot open-weight multimodal reasoning model.",
+   "best_use": "Long multi-document context and terminal tasks.",
+   "tag": "Known",
+   "tier_class": "open_local",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+   "tier_class_basis": "Open weights, hosted by third parties.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 46.6,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 74.7,
+     "source": "https://benchlm.ai/models/kimi-k3-1-pro",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 24,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 71.6,
+     "source": "https://benchlm.ai/models/kimi-k3-1-pro",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 24,
+     "of": 188,
+     "evidence": "Verified"
+    },
+    "terminal_bench": {
+     "value": 59.7,
+     "source": "https://www.tbench.ai/leaderboard",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 12,
+     "agent": "Claude Code",
+     "config": "Kimi K3.1 Pro(max)"
+    }
+   }
+  },
+  {
+   "key": "gpt-oss-120b",
+   "name": "gpt-oss-120b",
+   "provider": "OpenAI",
+   "group": "open",
+   "weights": "open",
+   "license": "Apache-2.0",
+   "input_per_1m": 0.0,
+   "output_per_1m": 0.0,
+   "context_window": 131072,
+   "price_source": "No API price: open weights you can run yourself (hardware cost not included)",
+   "coding_frontiercode_2_0": 0,
+   "coding_terminal_bench_4_1": 0,
+   "reasoning_aa_intelligence_index": 3.8,
+   "reasoning_hle_diamond": 3.8,
+   "reasoning_gpqa_diamond": 78.2,
+   "long_context_aa_lcr": 52.0,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": 12.8,
+   "tool_use_tau2_bench": 65.8,
+   "aa_output_tok_s": 187,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "OpenAI open-weight 117B mixture-of-experts model (5.1B active), native MXFP4.",
+   "best_use": "Local tool calling and general reasoning.",
+   "tag": "Known (release, price). Likely (vendor benchmarks and placement).",
+   "tier_class": "open_local",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://huggingface.co/openai/gpt-oss-120b",
+   "tier_class_basis": "Open weights and run locally.",
+   "extra_benchmarks": {
+    "swe_bench_pro": {
+     "value": 16.2,
+     "who_ran": "SWE-Bench Pro (Public Dataset) Original result",
+     "source": "https://benchlm.ai/benchmarks/swe-bench-pro",
+     "date": "2026-12-13",
+     "tag": "Known"
+    }
+   },
+   "bench_columns": {
+    "aa_index": {
+     "value": 3.8,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 40.1,
+     "source": "https://benchlm.ai/models/gpt-oss-120b",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 130,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 30.4,
+     "source": "https://benchlm.ai/models/gpt-oss-120b",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 172,
+     "of": 188,
+     "evidence": "Verified"
+    }
+   }
+  },
+  {
+   "key": "gemma-4-31b",
+   "name": "Gemma 4 31B",
+   "provider": "Google",
+   "group": "open",
+   "weights": "open",
+   "license": "Apache-2.0 (Gemma 4 license)",
+   "input_per_1m": 0.0,
+   "output_per_1m": 0.0,
+   "context_window": 256000,
+   "price_source": "No API price: open weights you can run yourself (hardware cost not included)",
+   "coding_frontiercode_2_0": 0,
+   "coding_terminal_bench_4_1": 0,
+   "reasoning_aa_intelligence_index": 4.4,
+   "reasoning_hle_diamond": 7.2,
+   "reasoning_gpqa_diamond": 85.7,
+   "long_context_aa_lcr": 69.7,
+   "vision_mmmu_pro": 73.4,
+   "tool_use_tau3_banking": 14.8,
+   "tool_use_tau2_bench": 59.9,
+   "aa_output_tok_s": 36,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Google 30.7B dense open multimodal model.",
+   "best_use": "Local second-opinion checker for other models.",
+   "tag": "Known (release, price). Likely (vendor benchmarks and placement).",
+   "tier_class": "open_local",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://huggingface.co/google/gemma-4-31B-it",
+   "tier_class_basis": "Open weights and run locally.",
+   "bench_columns": {
+    "aa_index": {
+     "value": 4.4,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 43.1,
+     "source": "https://benchlm.ai/models/gemma-4-31b",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 121,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 39.7,
+     "source": "https://benchlm.ai/models/gemma-4-31b",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 151,
+     "of": 188,
+     "evidence": "Mixed sources"
+    },
+    "webdev_elo": {
+     "value": 1371,
+     "source": "https://lmarena.ai/leaderboard/webdev",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "config": "Gemma 4 31B"
+    }
+   }
+  },
+  {
+   "key": "qwen3.8-27b",
+   "name": "Qwen3.8-27B",
+   "provider": "Alibaba",
+   "group": "open",
+   "weights": "open",
+   "license": "Apache-2.0",
+   "input_per_1m": 0.0,
+   "output_per_1m": 0.0,
+   "context_window": 256000,
+   "price_source": "No API price: open weights you can run yourself (hardware cost not included)",
+   "coding_frontiercode_2_0": 14.9,
+   "coding_terminal_bench_4_1": 5.6,
+   "reasoning_aa_intelligence_index": 20.1,
+   "reasoning_hle_diamond": 15.3,
+   "reasoning_gpqa_diamond": 90.5,
+   "long_context_aa_lcr": 82.0,
+   "vision_mmmu_pro": 76.3,
+   "tool_use_tau3_banking": 48.0,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": 63,
+   "benchmark_sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ],
+   "benchmark_date": "2026-11-25",
+   "description": "Alibaba 27B dense open vision-language model.",
+   "best_use": "Local coding, extraction, long documents and vision.",
+   "tag": "Known (release, price). Likely (vendor benchmarks and placement).",
+   "tier_class": "open_local",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "tier_class_basis": "Open weights and run locally.",
+   "extra_benchmarks": {
+    "swe_bench_pro": {
+     "value": 61.7,
+     "who_ran": "Reported by Alibaba",
+     "source": "https://benchlm.ai/benchmarks/swe-bench-pro",
+     "date": "2026-12-13",
+     "tag": "Known"
+    }
+   },
+   "bench_columns": {
+    "aa_index": {
+     "value": 20.1,
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "date": "2026-11-25",
+     "tag": "Known"
+    },
+    "benchlm_coding": {
+     "value": 55.1,
+     "source": "https://benchlm.ai/models/qwen3-8-27b",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 72,
+     "of": 186,
+     "evidence": "Verified"
+    },
+    "benchlm_agentic": {
+     "value": 53.0,
+     "source": "https://benchlm.ai/models/qwen3-8-27b",
+     "date": "2026-12-13",
+     "tag": "Known",
+     "rank": 90,
+     "of": 188,
+     "evidence": "Verified"
+    }
+   }
+  },
+  {
+   "key": "baidu-ernie-5.5-flash-preview",
+   "name": "Baidu ERNIE 5.5 Flash Preview",
+   "provider": "Baidu",
+   "group": "open",
+   "weights": "open",
+   "license": "Apache-2.0",
+   "input_per_1m": 0.0,
+   "output_per_1m": 0.0,
+   "context_window": 1024000,
+   "price_source": "https://openrouter.ai/api/v1/models",
+   "coding_frontiercode_2_0": null,
+   "coding_terminal_bench_4_1": null,
+   "reasoning_aa_intelligence_index": null,
+   "reasoning_hle_diamond": null,
+   "reasoning_gpqa_diamond": null,
+   "long_context_aa_lcr": null,
+   "vision_mmmu_pro": null,
+   "tool_use_tau3_banking": null,
+   "tool_use_tau2_bench": null,
+   "aa_output_tok_s": null,
+   "benchmark_sources": [],
+   "benchmark_date": "2026-11-25",
+   "description": "Baidu 280B-total preview model, free on OpenRouter at the time of checking.",
+   "best_use": "Experiments only. A preview, not for production.",
+   "tag": "Known",
+   "tier_class": "free",
+   "tier_class_tag": "Known",
+   "tier_class_source": "https://openrouter.ai/models?max_price=0",
+   "tier_class_basis": "Priced at $0 per million tokens on OpenRouter and named Preview.",
+   "bench_columns": {}
+  }
+ ]
+}

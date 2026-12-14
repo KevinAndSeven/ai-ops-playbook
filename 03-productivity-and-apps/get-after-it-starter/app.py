@@ -20,6 +20,7 @@ import db
 import planner
 import export
 import intake
+import scoreboard
 
 
 HOST = "127.0.0.1"
@@ -228,6 +229,11 @@ class GailHandler(BaseHTTPRequestHandler):
             # Shared top bar, used by every page.
             "/nav.js": ("nav.js", "text/javascript; charset=utf-8"),
             "/nav.css": ("nav.css", "text/css; charset=utf-8"),
+            # Model scoreboard (read-only). Always on, no feature flag.
+            "/scoreboard": ("scoreboard.html", "text/html; charset=utf-8"),
+            "/scoreboard.js": ("scoreboard.js", "text/javascript; charset=utf-8"),
+            "/scoreboard.css": ("scoreboard.css", "text/css; charset=utf-8"),
+            "/scoreboard-sort.js": ("scoreboard-sort.js", "text/javascript; charset=utf-8"),
         }
         if planner.enabled(self.server.context.home):
             files.update({
@@ -315,6 +321,13 @@ class GailHandler(BaseHTTPRequestHandler):
                     self._json(200, payload)
                 finally:
                     conn.close()
+                return
+            if path == "/api/scoreboard":
+                # Model scoreboard (read-only). Reads data.json from GAIL_HOME or the bundled example.
+                try:
+                    self._json(200, scoreboard.build_payload())
+                except scoreboard.ScoreboardError as exc:
+                    self._error(exc.status, exc.message)
                 return
             if path in {"/health", "/api/health"}:
                 self._json(200, {"ok": True, "service": "The Get After It List"})
@@ -604,7 +617,10 @@ class GailHandler(BaseHTTPRequestHandler):
         self._json(200, {"tasks": created})
 
 
-ASSET_NAMES = ("app.js", "app.css", "plan.js", "plan.css", "nav.js", "nav.css", "apple-tokens.css")
+ASSET_NAMES = (
+    "app.js", "app.css", "plan.js", "plan.css", "nav.js", "nav.css", "apple-tokens.css",
+    "scoreboard-sort.js", "scoreboard.js", "scoreboard.css",
+)
 
 # The one inline script allowed by the Content-Security-Policy. Every page carries this exact
 # text in <head>, so the saved theme is applied before the first paint (no flash).
@@ -623,9 +639,10 @@ TOPBAR_PLACEHOLDER = "<!--APP_TOPBAR-->"
 TOPBAR_TABS = (
     ("today", "Today", "/", None),
     ("plan", "Plan", "/plan", "planner"),
+    ("scoreboard", "Scoreboard", "/scoreboard", None),
 )
 TOPBAR_ACTIVE = {
-    "/": "today", "/index.html": "today", "/plan": "plan",
+    "/": "today", "/index.html": "today", "/plan": "plan", "/scoreboard": "scoreboard",
 }
 _THEME_ICON = (
     '<svg class="theme-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" '
@@ -645,6 +662,7 @@ _TAB_ICON_OPEN = (
 )
 _TAB_ICONS = {
     "today": '<circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.3 2.5 2.5 4.7-5.2"/>',
+    "scoreboard": '<path d="M5 20v-6M12 20V4.5M19 20V10"/>',
     "plan": '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>',
 }
 
