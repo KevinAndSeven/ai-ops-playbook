@@ -18,3 +18,4 @@ __pycache__/
 *.pem
 *.key
 .codex-prompt.md
+/scoreboard/
