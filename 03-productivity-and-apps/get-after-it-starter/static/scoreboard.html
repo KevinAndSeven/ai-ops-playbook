@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Model scoreboard · The Get After It List</title>
+  <script>(function(){try{var t=localStorage.getItem("gai-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/apple-tokens.css">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/nav.css">
+  <link rel="stylesheet" href="/scoreboard.css">
+</head>
+<body class="sb-body">
+  <!--APP_TOPBAR-->
+  <script src="/nav.js"></script>
+  <main class="sb-shell" id="sb-root">
+    <header class="sb-header">
+      <div class="sb-title-row">
+        <h1>Scoreboard</h1>
+        <span class="sb-version" id="sb-version" hidden></span>
+      </div>
+      <p class="sb-meta" id="sb-meta" aria-live="polite">Loading the scoreboard.</p>
+      <p class="sb-stale" id="sb-stale" role="status" hidden></p>
+    </header>
+
+    <section class="sb-empty" id="sb-error" hidden>
+      <h2 id="sb-error-title">No scoreboard yet</h2>
+      <p id="sb-error-text"></p>
+    </section>
+
+    <div id="sb-content" hidden>
+      <p class="sb-example" id="sb-example" role="note" hidden></p>
+      <div class="metrics" id="sb-counts" aria-label="Model coverage"></div>
+      <nav class="sb-jump" id="sb-jump" aria-label="Scoreboard sections"></nav>
+
+      <section class="sb-section" id="picks" aria-labelledby="picks-title">
+        <div class="sb-section-head">
+          <h2 id="picks-title">Picks by category</h2>
+          <label class="sr-only" for="category-jump">Jump to category</label>
+          <select id="category-jump" class="sb-select"><option value="">Category</option></select>
+        </div>
+        <div class="sb-grid" id="sb-picks"></div>
+      </section>
+
+      <section class="sb-section" id="models" aria-labelledby="models-title">
+        <div class="sb-section-head">
+          <h2 id="models-title">All models</h2>
+          <p class="sb-hint" id="models-count" aria-live="polite"></p>
+        </div>
+        <div class="sb-controls">
+          <div class="sb-search-row">
+            <label class="sr-only" for="sb-search">Search models</label>
+            <input id="sb-search" class="sb-search" type="search" placeholder="Search models" autocomplete="off" spellcheck="false">
+            <label class="sr-only" for="sb-sort">Sort by</label>
+            <select id="sb-sort" class="sb-select">
+              <option value="name:asc">Name, A to Z</option>
+              <option value="name:desc">Name, Z to A</option>
+              <option value="input:asc">Input price, low to high</option>
+              <option value="input:desc">Input price, high to low</option>
+              <option value="output:asc">Output price, low to high</option>
+              <option value="output:desc">Output price, high to low</option>
+              <option value="context:desc">Context, largest first</option>
+              <option value="context:asc">Context, smallest first</option>
+            </select>
+          </div>
+          <div class="sb-actions">
+            <button type="button" class="sb-chip" id="sb-toggle"
+                    aria-expanded="false" aria-controls="sb-filters">
+              Filters<span id="sb-applied"></span>
+            </button>
+            <button type="button" id="sb-reset" class="sb-clear-link" hidden>Clear search and filters</button>
+          </div>
+          <div class="sb-filters" id="sb-filters" hidden></div>
+        </div>
+        <div id="sb-legend"></div>
+        <div class="sb-actions" id="sb-table-options">
+          <p class="sb-hint" id="sb-help">Scroll sideways for more columns. Select a model for details.</p>
+          <label><input type="checkbox" id="sb-full"> Full height</label>
+        </div>
+        <div class="sb-table-wrap" id="sb-scroll" role="region" tabindex="0"
+             aria-labelledby="models-title" aria-describedby="sb-help">
+          <table class="sb-table" id="sb-table" aria-labelledby="models-title">
+            <thead id="sb-thead"></thead>
+            <tbody id="sb-tbody"></tbody>
+          </table>
+        </div>
+        <div class="sb-empty sb-empty-inline" id="sb-no-models" hidden>
+          <p>No models match that search and filter.</p>
+          <button type="button" class="sb-button" id="sb-clear">Clear search and filters</button>
+        </div>
+      </section>
+
+      <section class="sb-section" id="routing" aria-labelledby="routing-title">
+        <div class="sb-section-head">
+          <h2 id="routing-title">Routing table</h2>
+          <p class="sb-hint" id="routing-hint"></p>
+        </div>
+        <div class="sb-routing" id="sb-routing"></div>
+      </section>
+
+      <section class="sb-section" id="changelog" aria-labelledby="changelog-title">
+        <div class="sb-section-head">
+          <h2 id="changelog-title">Changelog</h2>
+          <p class="sb-hint" id="changelog-hint"></p>
+        </div>
+        <ol class="sb-changelog" id="sb-changelog"></ol>
+      </section>
+    </div>
+  </main>
+  <script src="/scoreboard-sort.js"></script>
+  <script src="/scoreboard.js" defer></script>
+</body>
+</html>
