@@ -12,4 +12,6 @@ A useful tool keeps a promise visible after the conversation ends. “Let's try 
 
 When that routine works, use the [bot guide](get-after-it-starter/BOT_GUIDE.md) to add a confirmed task and read it back by ID. Queue uncertain notes for review. Keep the database, token, and exports private.
 
+Use the [model scoreboard](get-after-it-starter/README.md#model-scoreboard) tab to compare AI models before you pick one for a job. It ships with example data built from public sources.
+
 The [original improvement note](../improvements/2026-11-28-get-after-it-list.md) explains the design and recovery checks.
