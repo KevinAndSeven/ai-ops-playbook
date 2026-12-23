@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Hustle · The Get After It List</title>
+  <script>(function(){try{var t=localStorage.getItem("gai-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/apple-tokens.css">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/nav.css">
+  <link rel="stylesheet" href="/hustle.css">
+</head>
+<body>
+  <!--APP_TOPBAR-->
+  <script src="/nav.js"></script>
+  <main class="shell hustle-shell">
+    <header class="page-header">
+      <h1>Hustle</h1>
+      <button type="button" class="new-button" id="open-hustle" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>Add hustle
+      </button>
+    </header>
+    <dialog id="hustle-dialog" class="new-dialog" aria-labelledby="hustle-heading">
+      <div class="section-heading">
+        <h2 id="hustle-heading">New hustle</h2>
+        <button type="button" class="close-panel" id="cancel-hustle">Cancel</button>
+      </div>
+      <form class="add-row hustle-add" id="add-form">
+        <input id="add-name" type="text" maxlength="120" placeholder="Project name" aria-label="Project name" autocomplete="off" autofocus required>
+        <select id="add-status" aria-label="Status">
+          <option value="Backlog" selected>Backlog</option>
+          <option value="Building">Building</option>
+          <option value="Working">Working</option>
+        </select>
+        <button class="primary" type="submit" aria-label="Add hustle">+</button>
+      </form>
+      <p class="field-note" role="alert" id="hustle-error"></p>
+    </dialog>
+
+    <section id="hustle-app">
+      <div class="metrics" aria-label="Hustle statuses">
+        <div><strong id="working-count"></strong><span>Working</span></div>
+        <div><strong id="building-count"></strong><span>Building</span></div>
+        <div><strong id="backlog-count"></strong><span>Backlog</span></div>
+      </div>
+      <div class="hustle-toolbar">
+        <div><h2>Projects</h2><p class="summary" id="summary"></p></div>
+        <div class="hustle-controls">
+          <div class="hustle-search-wrap">
+            <label class="sr-only" for="hustle-search">Search hustles</label>
+            <input id="hustle-search" class="hustle-search" type="search" placeholder="Search hustles" autocomplete="off" spellcheck="false">
+            <button type="button" id="hustle-search-clear" class="hustle-search-clear" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg>
+            </button>
+          </div>
+          <div class="hustle-sort-wrap">
+            <label class="sort-label" for="sort-select">Sort</label>
+            <select id="sort-select" class="sort-select">
+              <option value="status">Status</option>
+              <option value="due">Due date</option>
+              <option value="alpha">Alphabetical</option>
+              <option value="manual">Your order</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="search-status" id="search-status" hidden></p>
+
+      <p class="form-message" id="form-message" role="status"></p>
+      <p class="search-empty" id="search-empty" hidden></p>
+      <div id="hustle-sections"></div>
+      <p class="sr-only" id="sr-live" aria-live="polite"></p>
+
+      <p class="archived-link-row" id="archived-link-row" hidden>
+        <button type="button" class="archived-link" id="archived-toggle" aria-expanded="false"></button>
+      </p>
+      <div class="hustle-list hustle-list-archived" id="archived-list" hidden></div>
+    </section>
+  </main>
+  <script src="/hustle-sort.js" defer></script>
+  <script src="/hustle.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Get After It List</title>
+  <script>(function(){try{var t=localStorage.getItem("gai-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/apple-tokens.css">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+  <!--APP_TOPBAR-->
+  <script src="/nav.js"></script>
+  <main class="shell today-shell">
+    <header class="page-header">
+      <h1>Today</h1>
+      <button type="button" class="new-button" id="new-button" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>Add task
+      </button>
+    </header>
+
+    <section class="focus-section" aria-labelledby="must-heading">
+      <div class="focus-banner">
+        <svg class="landscape" viewBox="0 0 720 132" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#57b7b0"/><stop offset=".58" stop-color="#ffeab0"/><stop offset="1" stop-color="#f6af64"/>
+            </linearGradient>
+            <radialGradient id="sunlight">
+              <stop stop-color="#fffcbd"/><stop offset=".5" stop-color="#ffde87" stop-opacity=".65"/><stop offset="1" stop-color="#ffeaba" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hills" x2=".3" y2="1">
+              <stop stop-color="#167770"/><stop offset="1" stop-color="#80b496"/>
+            </linearGradient>
+            <linearGradient id="near" x2=".25" y2="1">
+              <stop stop-color="#084942"/><stop offset="1" stop-color="#127165"/>
+            </linearGradient>
+            <path id="fir" d="M0 0l-2 9 1-.5-3 6 2-.6-4 7 3-1-5 8 5-1-6 8 8-1v6h2v-6l8 1-6-9 5 2-5-8 3 1-4-7 2 1-3-7 1 1z"/>
+            <g id="grove">
+              <use href="#fir" transform="translate(0 15) scale(.52)"/>
+              <use href="#fir" transform="translate(5 9) scale(.75)"/>
+              <use href="#fir" transform="translate(12 16) scale(.5)"/>
+              <use href="#fir" transform="translate(17 0)"/>
+              <use href="#fir" transform="translate(26 10) scale(.74)"/>
+              <use href="#fir" transform="translate(33 16) scale(.58)"/>
+            </g>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h720v132H0z"/>
+          <ellipse cx="638" cy="49" rx="131" ry="108" fill="url(#sunlight)"/>
+          <circle cx="638" cy="49" r="22" fill="#fffbd8" class="sun"/>
+          <g class="night" fill="#edfffb">
+            <path d="M644 26a21 21 0 1 0 15 29 19 19 0 0 1-15-29Z"/>
+            <circle cx="562" cy="29" r="1"/><circle cx="610" cy="16" r="1.2"/>
+            <circle cx="519" cy="17" r=".8"/><circle cx="682" cy="28" r="1.4"/>
+            <circle cx="588" cy="9" r=".8"/><circle cx="698" cy="8" r=".8"/>
+            <circle cx="471" cy="14" r="1.2"/><circle cx="658" cy="12" r=".7"/>
+            <path d="m593 31 1 3 3 1-3 1-1 3-1-3-3-1 3-1zM671 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
+          </g>
+          <path fill="#fff8d8" opacity=".52" d="M491 28l50-2 11 1 32 1-56 1zm83 16 36-1 27 2h-61zm80-24 12-1 9-2 26 3zm-12 34 32-2 45 2z"/>
+          <path fill="#b5bb87" d="M420 65l68-12 24 6 47-19 38 23 29-6 15 5 14-9 12 2 32-17 26 18v90H420z"/>
+          <path fill="#7faf90" d="M383 72l60-31 53 24 49-13 32 10 22 11 47-5 19-10 4 2 51-35v110H383z"/>
+          <path fill="url(#hills)" d="M209 25l81-18 30 9 76 46 39-12 38-25 20 11 13-2 35 21 8-2 31 19 14 5 32 9 28-5 46-21 26-1v80H209z"/>
+          <path fill="#aed096" opacity=".7" d="M473 25l20 11 13-2 35 21 8-2 31 19-38-13-17-10-3 2-18-12-14 1z"/>
+          <path fill="url(#near)" d="M720 44l-15 3-25 16-12 1-20 15-17 6-28 5-28 13-86 17v12h231z"/>
+          <path fill="#085950" d="M0 0h234l95 39 32-6 30 12 58-2 41 14 16 2 45 21 49 13 20 14 66 25H0z"/>
+          <g fill="#073d38">
+            <use href="#grove" transform="translate(603 90) scale(.6)"/>
+            <use href="#grove" transform="translate(622 81) scale(.8)"/>
+            <use href="#grove" transform="translate(647 76) scale(.7)"/>
+            <use href="#grove" transform="translate(666 61) scale(.95)"/>
+            <use href="#grove" transform="translate(693 37) scale(1.4)"/>
+            <path d="M720 71l-35 13-16 10-48 8-17 6-56 18-85 6h257z"/>
+          </g>
+          <g fill="#042e2b">
+            <use href="#grove" transform="translate(682 69) scale(1.7)"/>
+            <use href="#grove" transform="translate(651 95) scale(1.2)"/>
+            <use href="#grove" transform="translate(621 107) scale(.9)"/>
+            <path d="M720 88q-36 27-61 28l-49 16h110z"/>
+          </g>
+          <g class="birds" fill="none" stroke="#16493e" stroke-linecap="round" stroke-width="1.45">
+            <path d="M556 20q6 0 8 4 1-5 7-7m3 15q4-1 6 2 1-4 5-5m-49-16q4 0 6 3 1-4 5-5"/>
+          </g>
+        </svg>
+        <div class="focus-meter" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle id="focus-arc" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+          <span id="focus-value"></span>
+        </div>
+        <div class="focus-copy">
+          <h2 id="must-heading">Daily focus</h2>
+          <p id="results-heading" aria-live="polite">Loading...</p>
+        </div>
+      </div>
+      <div id="over-cap" class="alert" hidden></div>
+      <ol id="must-list" class="task-list must-list"></ol>
+      <div id="overflow-list" class="overflow-list"></div>
+      <div id="focus-done" class="closed-list"></div>
+      <p id="must-empty" class="empty" hidden>Choose up to three must-dos for today.</p>
+    </section>
+
+    <section class="more-section">
+      <div class="section-heading">
+        <h2 class="today-heading"><button id="other-toggle" aria-controls="other-list" class="text-button" type="button" aria-expanded="true">Up next</button></h2>
+        <span id="other-count" class="count">0</span>
+        <div class="task-search" id="task-search">
+          <svg class="task-search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m17 17-4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="task-search-input" class="task-search-input" type="text" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="task-search-results" aria-autocomplete="list" placeholder="Search tasks" autocomplete="off">
+          <button type="button" id="task-search-clear" class="task-search-clear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div id="task-search-results" class="task-search-results" role="listbox" aria-label="Search results" hidden></div>
+        </div>
+      </div>
+      <div id="other-list" class="task-list" hidden></div>
+      <p id="other-empty" class="empty" hidden>Clear. Pull something from Later, or call it a day.</p>
+    </section>
+
+    <section id="closed-section" class="closed-section" aria-labelledby="closed-heading" hidden>
+      <h2 id="closed-heading">Closed today</h2>
+      <div id="closed-list" class="closed-list"></div>
+    </section>
+
+    <nav class="queue-links" aria-label="Task queues">
+      <button id="later-toggle" class="queue-link" type="button" aria-expanded="false" aria-controls="later-panel">Later 0</button>
+      <button id="unparsed-toggle" class="queue-link warning-link" type="button" aria-expanded="false" hidden>Unparsed notes: 0</button>
+    </nav>
+
+    <section id="later-panel" class="drawer" aria-labelledby="later-heading" hidden>
+      <div class="section-heading">
+        <h2 id="later-heading">Later</h2>
+        <button class="close-panel" data-close="later-panel" type="button">Close</button>
+      </div>
+      <div id="later-list" class="task-list"></div>
+    </section>
+
+    <section id="unparsed-panel" class="drawer" aria-labelledby="unparsed-heading" hidden>
+      <div class="section-heading">
+        <h2 id="unparsed-heading">Unparsed notes</h2>
+        <button class="close-panel" data-close="unparsed-panel" type="button">Close</button>
+      </div>
+      <div id="unparsed-list"></div>
+    </section>
+
+    <p id="yesterday-line" class="subline" hidden></p>
+    <p id="close-out" class="close-out" hidden></p>
+    <dialog id="new-dialog" class="new-dialog" aria-labelledby="new-heading">
+      <div class="section-heading">
+        <h2 id="new-heading">New task</h2>
+        <button class="close-panel" type="button" id="new-cancel">Cancel</button>
+      </div>
+      <form id="add-form" class="add-form">
+        <label class="add-label sr-only" for="new-task">Add a task</label>
+        <div class="add-row">
+          <input id="new-task" name="title" type="text" maxlength="200" autocomplete="off" placeholder="What needs doing?" autofocus required>
+          <label class="must-check"><input id="new-must" type="checkbox"><span class="dot"></span>Must-do</label>
+          <button class="primary" type="submit" aria-label="Add task">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+        </div>
+        <p id="cap-note" class="field-note" hidden>Must-dos are full. Close one to add another.</p>
+      </form>
+
+      <p class="field-note" role="alert" id="new-error"></p>
+    </dialog>
+
+    <dialog id="search-detail-dialog" class="new-dialog search-detail-dialog" aria-labelledby="search-detail-heading">
+      <div class="section-heading">
+        <h2 id="search-detail-heading">Task</h2>
+        <button class="close-panel" type="button" id="search-detail-close">Close</button>
+      </div>
+      <div id="search-detail-body" class="search-detail-body"></div>
+      <div class="note-actions" id="search-detail-actions"></div>
+    </dialog>
+
+    <p id="toast" class="toast" hidden></p>
+    <p id="sr-live" class="sr-only" aria-live="polite"></p>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

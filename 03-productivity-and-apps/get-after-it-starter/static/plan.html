@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Plan · The Get After It List</title>
+  <script>(function(){try{var t=localStorage.getItem("gai-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/apple-tokens.css">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/nav.css">
+  <link rel="stylesheet" href="/plan.css">
+</head>
+<body class="plan-body">
+  <!--APP_TOPBAR-->
+  <script src="/nav.js"></script>
+  <main class="shell plan-shell" id="plan-root">
+    <header class="page-header plan-header">
+      <h1>Plan</h1>
+    </header>
+    <nav class="plan-tabs" role="tablist" aria-label="Planner views" id="plan-tabs">
+      <button type="button" role="tab" class="plan-tab" data-view="today" id="tab-today" aria-controls="view">Today</button>
+      <button type="button" role="tab" class="plan-tab" data-view="week" id="tab-week" aria-controls="view">Week</button>
+      <button type="button" role="tab" class="plan-tab" data-view="quarter" id="tab-quarter" aria-controls="view">Quarter</button>
+    </nav>
+    <section id="view" class="plan-view" role="tabpanel" aria-live="off"><p class="empty">Loading.</p></section>
+  </main>
+  <section id="morning" class="morning" hidden role="dialog" aria-modal="true" aria-labelledby="morning-title">
+    <div class="morning-inner">
+      <div class="morning-top">
+        <button type="button" class="text-button morning-close" id="morning-close">Close</button>
+        <p class="morning-progress" id="morning-progress"></p>
+      </div>
+      <div class="morning-step" id="morning-step"></div>
+      <div class="morning-bar">
+        <button type="button" class="plan-btn ghost" id="morning-back">Back</button>
+        <button type="button" class="plan-btn ghost" id="morning-skip">Skip</button>
+        <button type="button" class="plan-btn primary" id="morning-next">Next</button>
+      </div>
+    </div>
+  </section>
+  <div id="toast" class="toast" role="status" hidden>
+    <p class="toast-text" id="toast-text"></p>
+    <button type="button" class="toast-undo" id="toast-undo" hidden>Undo</button>
+  </div>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+  <script src="/plan.js"></script>
+</body>
+</html>

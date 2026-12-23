@@ -1,0 +1,62 @@
+{
+  "hustles": [
+    {
+      "name": "Neighborhood dog walking",
+      "status": "Working",
+      "status_line": "Walking 6 regular clients",
+      "next_step": "Print flyers for the two new streets",
+      "owner": "Side projects",
+      "cash_in": 420,
+      "cash_out": 35,
+      "one_liner": "Weekday dog walks for the neighborhood, booked by text.",
+      "leading_metric": {"name": "Regular clients", "current": 6, "year1_target": 15, "unit": "clients"},
+      "notes": "Word of mouth so far. Consider a simple booking page once past 10 clients."
+    },
+    {
+      "name": "Weekend furniture flips",
+      "status": "Building",
+      "status_line": "Refinishing a dresser found curbside",
+      "next_step": "List the dresser once the finish cures",
+      "next_step_due": "2026-12-27",
+      "cash_in": 180,
+      "cash_out": 95,
+      "one_liner": "Buy worn furniture cheap, refinish it, resell locally.",
+      "financial_model": {
+        "unit_price": 150,
+        "unit_cost": 60,
+        "target_units": 12,
+        "year1_revenue": 1800,
+        "year1_net_profit": 1080,
+        "unit_label": "piece sold",
+        "year1_notes": "These are planning targets, not actuals. Assumes one piece every 3 to 4 weeks."
+      }
+    },
+    {
+      "name": "Printable planner shop",
+      "status": "Backlog",
+      "status_line": "Idea stage, sketching the first page layouts",
+      "owner": "Side projects",
+      "one_liner": "Downloadable weekly planner pages sold online.",
+      "leading_metric": {"name": "Downloads", "current": 0, "year1_target": 500, "unit": "downloads"}
+    },
+    {
+      "name": "Herb garden starter kits",
+      "status": "Backlog",
+      "status_line": "Testing seed packet suppliers",
+      "blocker": "Waiting on sample packaging quotes",
+      "one_liner": "Small kits with seeds, soil pellets and a planter for a windowsill herb garden."
+    },
+    {
+      "name": "Used bike tune-up service",
+      "status": "Backlog",
+      "one_liner": "Mobile tune-ups for commuter bikes, booked by the hour.",
+      "financial_model": {"unit_price": 45, "unit_cost": 8, "target_units": 40, "unit_label": "tune-up"}
+    },
+    {
+      "name": "Retired side project",
+      "status": "Archived",
+      "status_line": "Shut down after the trial run",
+      "notes": "Demand never showed up. Keeping the notes in case the idea is worth revisiting."
+    }
+  ]
+}
