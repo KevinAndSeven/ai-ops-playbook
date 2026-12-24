@@ -31,17 +31,15 @@ except OSError:
     fail("blocklist missing or empty")
 
 grouped_patterns = {}
-for raw_line in raw_blocklist.splitlines():
+for number, raw_line in enumerate(raw_blocklist.splitlines(), 1):
     entry = raw_line.strip()
     if not entry or entry.startswith("#"):
         continue
-    if "\t" not in entry:
-        continue
-    category, pattern = entry.split("\t", 1)
+    category, separator, pattern = entry.partition("\t")
     category = category.strip()
     pattern = pattern.strip()
-    if not category or not pattern:
-        continue
+    if not separator or not category or not pattern:
+        fail("blocklist line " + str(number) + " is not category, tab, pattern")
     grouped_patterns.setdefault(category, []).append(pattern)
 
 if not grouped_patterns:
@@ -58,7 +56,7 @@ for category, patterns in grouped_patterns.items():
 # The public repo slug contains a blocked first name. It is allowed, so strip
 # only this exact slug before running the "name" category check.
 public_account = re.compile(r"^\s*" + "Ke" + "vinAndSeven" + r"\s*$")
-public_slug = re.compile(r"(?<![\w.-])" + "Ke" + "vinAndSeven(?:/ai-ops-playbook)?(?![\w.-])")
+public_slug = re.compile(r"(?<![\w.-])" + "Ke" + r"vinAndSeven(?:/ai-ops-playbook)?(?![\w.-])")
 
 # --- generic checks, independent of the blocklist ---
 # Token prefixes are built by concatenation so this file never contains the

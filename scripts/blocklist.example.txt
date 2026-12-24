@@ -1,0 +1,7 @@
+# Sample word list for scan-public.sh. Every entry is fictional.
+# Copy it to a private place outside the repository and use your own terms.
+# Format: category, one tab, then a regular expression. Case is ignored.
+name	Jane Q\. Sample
+name	\bjsample\b
+business	Sample Widget Holdings,? LLC
+project	Project\s+Bluebird

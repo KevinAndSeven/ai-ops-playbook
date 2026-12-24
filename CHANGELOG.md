@@ -4,6 +4,18 @@ The [AI Ops Playbook](README.md) log follows [Keep a Changelog](https://keepacha
 
 ## Unreleased
 
+### Fixed
+
+- The [public release scanner](scripts/scan-public.sh) now stops and reports the line number when a word list line is not written as category, one tab, then a pattern, instead of skipping that line silently. Also cleared a harmless Python warning in one of its patterns.
+
+### Added
+
+- A [sample word list](scripts/blocklist.example.txt) with fictional entries, so anyone can try the scanner. It only proves the scanner runs. Real protection needs your own private word list kept outside the repository. The scanner instructions in the [README](README.md), [reliability](05-reliability-and-security/), [operational hardening](improvements/2026-12-12-operational-hardening.md) and [improvements](improvements/) now show how to use it.
+- A [test workflow](.github/workflows/tests.yml) that runs the scanner with the sample word list and the Get After It starter tests on every push and pull request.
+
+### Changed
+
+- Rewrote the [README](README.md) opening for owners and CEOs of physical-product businesses, and explained or replaced technical terms a busy owner may not know.
 - Organized the public guides around [governance](01-org-and-governance/), [routing](02-efficiency-and-routing/), [productivity](03-productivity-and-apps/), [reporting](04-dashboards-and-reporting/), [reliability](05-reliability-and-security/), and [workflows](06-operations-and-workflows/).
 
 ## [2026-12-20]

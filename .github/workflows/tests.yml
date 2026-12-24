@@ -1,0 +1,28 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Public release scan with the sample word list
+        run: PLAYBOOK_BLOCKLIST=scripts/blocklist.example.txt sh scripts/scan-public.sh
+      - name: App tests
+        working-directory: 03-productivity-and-apps/get-after-it-starter
+        run: |
+          python3 -m unittest discover
+          node --test tests/test_scoreboard_sort.js
+          node --test tests/test_hustle_sort.js
+          ./smoke.sh

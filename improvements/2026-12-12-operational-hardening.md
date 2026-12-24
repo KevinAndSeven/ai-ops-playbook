@@ -16,4 +16,4 @@ The private sweep belongs to the operating environment. This showcase includes t
 
 ## Check
 
-Run `./scripts/scan-public.sh` from a clean checkout and expect `SCAN CLEAN: 0 matches`. In a disposable copy, add an empty file named `.env` and rerun the check. Expect exit status 1. Remove the fixture, scan again, and review the file list, history, and any images or archives by hand.
+From a clean checkout, run `PLAYBOOK_BLOCKLIST=scripts/blocklist.example.txt ./scripts/scan-public.sh` and expect `SCAN CLEAN: 0 matches`. The sample word list uses fictional entries and only proves that the scanner runs. For real protection, point `PLAYBOOK_BLOCKLIST` at your own private word list kept outside the repository. A word list line that is not written as category, one tab, then a pattern stops the scan and reports its line number. In a disposable copy, add an empty file named `.env` and rerun the check. Expect exit status 1. Remove the fixture, scan again, and review the file list, history, and any images or archives by hand.

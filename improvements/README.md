@@ -14,4 +14,4 @@ Link the relevant thematic guides below the title. Create `YYYY-MM-DD-short-titl
 2. **Change**. Explain the new behavior, what still needs human approval, and which parts readers can run here.
 3. **Check**. Give a repeatable test and the result to look for. Record any limits on what it proves.
 
-Link the note here and summarize it under Added, Changed, Fixed, or Security in the [changelog](../CHANGELOG.md). Keep upcoming work under Unreleased until it is in use. Replace private examples with synthetic ones, review the diff, and run `./scripts/scan-public.sh` from the root.
+Link the note here and summarize it under Added, Changed, Fixed, or Security in the [changelog](../CHANGELOG.md). Keep upcoming work under Unreleased until it is in use. Replace private examples with synthetic ones, review the diff, and run `PLAYBOOK_BLOCKLIST=scripts/blocklist.example.txt ./scripts/scan-public.sh` from the root. The sample word list only proves that the scanner runs. Use your own private word list, kept outside the repository, for real protection.
