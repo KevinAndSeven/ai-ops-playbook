@@ -103,6 +103,12 @@ def next_sort_order(conn: sqlite3.Connection) -> int:
     return int(row["next"] if hasattr(row, "keys") else row[0])
 
 
+def top_sort_order(conn: sqlite3.Connection) -> int:
+    """A sort_order below every existing task, so a new row lands at index 0."""
+    row = conn.execute("SELECT COALESCE(MIN(sort_order), 1) - 1 AS top FROM tasks").fetchone()
+    return int(row["top"] if hasattr(row, "keys") else row[0])
+
+
 def place_open_tasks_after(conn: sqlite3.Connection, after_id: int, task_ids: list[int]) -> None:
     """Place task_ids immediately after after_id, keeping everyone else's relative order."""
     if not task_ids:
@@ -346,7 +352,9 @@ def create_task(
             wanted = True
             conflict = True
     position = next_position(conn, target_date)
-    sort_order = next_sort_order(conn)
+    # Must-do and Later keep the old append-at-the-bottom order. A new item in Up next
+    # (including one bumped out of Daily focus by the cap) goes to the very top instead.
+    sort_order = top_sort_order(conn) if status == "open" and not effective_must else next_sort_order(conn)
     timestamp = utc_timestamp(current)
     try:
         cursor = conn.execute(
@@ -909,6 +917,41 @@ def rename_task(conn: sqlite3.Connection, task_id: int, text: Any) -> dict[str, 
     with conn:
         conn.execute("UPDATE tasks SET title = ? WHERE id = ?", (title, task_id))
     return get_task(conn, task_id)
+
+
+def set_list_group(conn: sqlite3.Connection, task_id: int, value: Any) -> dict[str, Any]:
+    """Set or clear a task's category. None (or blank) clears it."""
+    clean = _validate_list_group(value)
+    get_task(conn, task_id)
+    with conn:
+        conn.execute("UPDATE tasks SET list_group = ? WHERE id = ?", (clean, task_id))
+    return get_task(conn, task_id)
+
+
+def list_categories(conn: sqlite3.Connection) -> list[str]:
+    """Every distinct category in use, A to Z (case-insensitive)."""
+    rows = conn.execute(
+        "SELECT DISTINCT list_group FROM tasks WHERE list_group IS NOT NULL AND list_group != ''"
+    ).fetchall()
+    names = [str(row["list_group"]) for row in rows]
+    names.sort(key=lambda name: name.lower())
+    return names
+
+
+def rename_category(conn: sqlite3.Connection, from_name: Any, to_name: Any) -> int:
+    """Rename a category across every task that has it. Returns how many tasks changed."""
+    clean_from = _validate_list_group(from_name)
+    clean_to = _validate_list_group(to_name)
+    if not clean_from:
+        raise ValidationError("from is required")
+    if not clean_to:
+        raise ValidationError("to is required")
+    with conn:
+        cursor = conn.execute(
+            "UPDATE tasks SET list_group = ? WHERE list_group = ?", (clean_to, clean_from)
+        )
+        count = cursor.rowcount
+    return int(count) if count and count > 0 else 0
 
 
 # ---------- Search ----------

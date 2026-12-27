@@ -26,7 +26,7 @@ import hustle
 
 HOST = "127.0.0.1"
 MAX_BODY_BYTES = 1_000_000
-TASK_ACTION = re.compile(r"^/api/tasks/(\d+)/(complete|reopen|drop|later|today|must_do|notes|undo|rename)$")
+TASK_ACTION = re.compile(r"^/api/tasks/(\d+)/(complete|reopen|drop|later|today|must_do|notes|undo|rename|group)$")
 PLANNER_ROUTE = re.compile(
     r"^/api/planner/(goals|week/targets|day/targets|links)/(\d+)(?:/(delete|clear))?$"
 )
@@ -339,6 +339,13 @@ class GailHandler(BaseHTTPRequestHandler):
                 finally:
                     conn.close()
                 return
+            if path == "/api/categories":
+                conn = self.server.context.connection()
+                try:
+                    self._json(200, {"categories": db.list_categories(conn)})
+                finally:
+                    conn.close()
+                return
             if path == "/api/export":
                 conn = self.server.context.connection()
                 try:
@@ -429,6 +436,18 @@ class GailHandler(BaseHTTPRequestHandler):
                 return
             if path == "/api/tasks/reorder":
                 self._reorder(payload)
+                return
+            if path == "/api/categories/rename":
+                if set(payload) != {"from", "to"}:
+                    raise db.ValidationError("from and to are required")
+                with self.server.context.lock:
+                    conn = self.server.context.connection()
+                    try:
+                        count = db.rename_category(conn, payload["from"], payload["to"])
+                        export.write_exports(self.server.context.home, conn=conn)
+                    finally:
+                        conn.close()
+                self._json(200, {"renamed": count})
                 return
             subtask_reorder_match = SUBTASK_REORDER_ROUTE.fullmatch(path)
             if subtask_reorder_match:
@@ -681,6 +700,13 @@ class GailHandler(BaseHTTPRequestHandler):
                     if set(payload) != {"title"}:
                         raise db.ValidationError("title is required")
                     task = db.rename_task(conn, task_id, payload["title"])
+                    export.write_exports(self.server.context.home, conn=conn)
+                    self._json(200, {"task": task})
+                    return
+                if action == "group":
+                    if set(payload) != {"list_group"}:
+                        raise db.ValidationError("list_group is required")
+                    task = db.set_list_group(conn, task_id, payload["list_group"])
                     export.write_exports(self.server.context.home, conn=conn)
                     self._json(200, {"task": task})
                     return

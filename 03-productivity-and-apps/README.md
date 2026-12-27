@@ -14,6 +14,8 @@ When that routine works, use the [bot guide](get-after-it-starter/BOT_GUIDE.md) 
 
 Use the [Hustle tab](get-after-it-starter/HUSTLE_GUIDE.md) to track side projects by status, next step and money in and out.
 
+Group tasks with [optional categories](get-after-it-starter/README.md#daily-use): filter Up next by category, switch it between By Priority and By Category, and rename a category everywhere it is used from Manage categories.
+
 Use the [model scoreboard](get-after-it-starter/README.md#model-scoreboard) tab to compare AI models before you pick one for a job. It ships with example data built from public sources.
 
 The [original improvement note](../improvements/2026-11-28-get-after-it-list.md) explains the design and recovery checks.

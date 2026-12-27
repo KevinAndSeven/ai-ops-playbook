@@ -21,8 +21,67 @@ const state = {
   subtaskHideCompleted: false,
   subtaskEditingTitle: null,
   subtaskFieldEditing: null,
+  sortMode: "priority",
+  categoryFilter: "",
+  categories: [],
+  groupEditing: null,
   search: {query: "", results: [], activeIndex: -1, open: false, loading: false, error: null, requestId: 0},
 };
+
+// Up next sort/group mode (By Priority / By Category). Falls back to "priority" on missing,
+// invalid, or blocked storage, and a bad value never overwrites a previously-stored good one.
+const UPNEXT_SORT_KEY = "gai-upnext-sort";
+const UPNEXT_SORT_MODES = ["priority", "category"];
+
+function loadUpnextSortMode() {
+  try {
+    const value = localStorage.getItem(UPNEXT_SORT_KEY);
+    return UPNEXT_SORT_MODES.includes(value) ? value : "priority";
+  } catch (error) {
+    return "priority";
+  }
+}
+
+function saveUpnextSortMode(mode) {
+  if (!UPNEXT_SORT_MODES.includes(mode)) return;
+  try {
+    localStorage.setItem(UPNEXT_SORT_KEY, mode);
+  } catch (error) {
+    // localStorage unavailable (e.g. private mode): the choice just won't persist.
+  }
+}
+
+state.sortMode = loadUpnextSortMode();
+
+// Pure helpers for category grouping and filtering (no DOM): kept separate from rendering
+// so the "By Category" grouping rule is easy to read on its own.
+function normalizeGroup(task) {
+  return task && task.list_group ? String(task.list_group).trim() : "";
+}
+
+// One bucket per category, Uncategorized first, the rest A to Z case-insensitively. Items
+// keep the relative order they arrive in (already sort_order ascending from the server), so
+// grouping never reshuffles the within-category priority order, it only adds headings.
+function groupUpnextItems(items) {
+  const buckets = new Map();
+  (items || []).forEach((task) => {
+    const key = normalizeGroup(task);
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(task);
+  });
+  const keys = Array.from(buckets.keys()).sort((a, b) => {
+    if (a === "" || b === "") return a === b ? 0 : a === "" ? -1 : 1;
+    return a.localeCompare(b, "en", {numeric: true, sensitivity: "base"});
+  });
+  return keys.map((key) => ({key, label: key || "Uncategorized", items: buckets.get(key)}));
+}
+
+// filter is "" (all), "__none__" (uncategorized only), or an exact category name.
+function filterUpnextItems(items, filter) {
+  if (!filter) return items || [];
+  if (filter === "__none__") return (items || []).filter((task) => !normalizeGroup(task));
+  return (items || []).filter((task) => normalizeGroup(task) === filter);
+}
 
 const byId = (id) => document.getElementById(id);
 
@@ -525,8 +584,13 @@ function notePanel(task, options = {}) {
     actions.append(actionButton("Make must-do", afterSave(() => taskAction(task, "must_do", {value: true}))));
   }
   actions.append(actionButton("Rename", afterSave(() => { startRename(task); return true; })));
+  actions.append(actionButton(
+    task.list_group ? `Category: ${task.list_group}` : "Category",
+    afterSave(() => { toggleGroup(task); return true; }),
+  ));
   if (task.source !== "demo") actions.append(chatButton(task));
   panel.append(actions);
+  if (state.groupEditing === task.id) panel.append(groupEditor(task));
   panel.append(subtasksSection(task));
   return panel;
 }
@@ -610,6 +674,67 @@ function titleEditor(task, parts) {
   input.addEventListener("blur", () => finish(true));
   wrap.append(input);
   return wrap;
+}
+
+// Category picker for one existing task, opened from the note panel's "Category" action.
+// A text input (sharing the add-task category datalist so existing categories are offered),
+// Save, an optional Clear, and Cancel.
+function groupEditor(task) {
+  const box = makeElement("div", "group-editor");
+  const label = makeElement("label", "group-editor-label", "Category");
+  const input = makeElement("input", "group-input");
+  input.type = "text";
+  input.maxLength = 80;
+  input.autocomplete = "off";
+  input.setAttribute("list", "category-options");
+  input.value = task.list_group || "";
+  input.id = `group-input-${task.id}`;
+  label.htmlFor = input.id;
+  const close = () => {
+    state.groupEditing = null;
+    state.refocus = {taskId: task.id, selector: ".task-more"};
+  };
+  const save = async (value) => {
+    const next = value.trim();
+    close();
+    if ((next || null) === (task.list_group || null)) {
+      renderAll();
+      return;
+    }
+    const ok = await mutate(`/api/tasks/${task.id}/group`, {list_group: next || null}, {title: task.title});
+    if (ok) await loadCategories();
+    else renderAll();
+  };
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      save(input.value);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      renderAll();
+    }
+  });
+  box.append(label, input);
+  const saveButton = actionButton("Save", () => save(input.value));
+  box.append(saveButton);
+  if (task.list_group) box.append(actionButton("Clear", () => save("")));
+  box.append(actionButton("Cancel", () => { close(); renderAll(); }));
+  return box;
+}
+
+function toggleGroup(task) {
+  const opening = state.groupEditing !== task.id;
+  state.groupEditing = opening ? task.id : null;
+  state.refocus = opening
+    ? {taskId: task.id, selector: ".group-input"}
+    : {taskId: task.id, selector: ".task-more"};
+  renderAll();
+  if (opening) {
+    const input = document.querySelector(`[data-task-id="${task.id}"] .group-input`);
+    if (input) input.focus();
+  }
 }
 
 // ---------- Subtasks ----------
@@ -927,13 +1052,13 @@ function taskRow(task, options = {}) {
   }
   const expanded = state.expanded.has(task.id);
   const parts = titleParts(task.title);
+  const label = parts.tag ? `${parts.tag} ${parts.text}` : task.title;
   if (state.renaming === task.id) {
     line.append(titleEditor(task, parts));
   } else {
     const title = makeElement("button", "task-title-button");
     title.type = "button";
     title.setAttribute("aria-expanded", String(expanded));
-    const label = parts.tag ? `${parts.tag} ${parts.text}` : task.title;
     title.setAttribute("aria-label", `${expanded ? "Hide" : "Show"} details for ${label}${task.notes ? ", has a note" : ""}. Double-click to rename.`);
     title.title = "Click for details. Double-click to rename.";
     title.append(ownerTag(parts.tag));
@@ -1091,19 +1216,29 @@ function renderOther(items) {
   if (count) count.textContent = String(items.length);
   list.hidden = !state.otherOpen;
   list.replaceChildren();
-  let lastGroup = null;
-  items.forEach((task) => {
-    const group = (task.list_group || "").trim();
-    if (group && group !== lastGroup) {
+  const visible = filterUpnextItems(items, state.categoryFilter);
+  if (state.sortMode === "category") {
+    groupUpnextItems(visible).forEach((bucket) => {
       const heading = makeElement("div", "list-group-heading");
-      const label = makeElement("h3", "list-group-title", group);
-      heading.append(label);
+      heading.append(makeElement("h3", "list-group-title", bucket.label));
       list.append(heading);
-    }
-    lastGroup = group || lastGroup;
-    list.append(taskRow(task, {complete: true, sortable: true}));
-  });
-  if (empty) empty.hidden = !(state.otherOpen && items.length === 0);
+      bucket.items.forEach((task) => list.append(taskRow(task, {complete: true, sortable: true})));
+    });
+  } else {
+    let lastGroup = null;
+    visible.forEach((task) => {
+      const group = (task.list_group || "").trim();
+      if (group && group !== lastGroup) {
+        const heading = makeElement("div", "list-group-heading");
+        const label = makeElement("h3", "list-group-title", group);
+        heading.append(label);
+        list.append(heading);
+      }
+      lastGroup = group || lastGroup;
+      list.append(taskRow(task, {complete: true, sortable: true}));
+    });
+  }
+  if (empty) empty.hidden = !(state.otherOpen && visible.length === 0);
 }
 
 function renderQueues(data) {
@@ -1308,6 +1443,107 @@ async function loadUnparsed() {
   }
 }
 
+async function loadCategories() {
+  try {
+    const data = await request("/api/categories");
+    state.categories = data.categories || [];
+  } catch (error) {
+    // Keep showing the last known list rather than clearing it on a transient failure.
+  }
+  renderCategoryOptions();
+  renderCategoryFilterOptions();
+}
+
+function renderCategoryOptions() {
+  const list = byId("category-options");
+  if (!list) return;
+  list.replaceChildren();
+  state.categories.forEach((name) => list.append(new Option(name, name)));
+}
+
+function renderCategoryFilterOptions() {
+  const select = byId("category-filter");
+  if (!select) return;
+  const previous = select.value || state.categoryFilter;
+  select.replaceChildren();
+  select.append(new Option("All categories", ""));
+  select.append(new Option("Uncategorized", "__none__"));
+  state.categories.forEach((name) => select.append(new Option(name, name)));
+  select.value = previous === "__none__" || state.categories.includes(previous) ? previous : "";
+  state.categoryFilter = select.value;
+}
+
+function setUpnextSortMode(mode) {
+  if (!UPNEXT_SORT_MODES.includes(mode) || state.sortMode === mode) return;
+  state.sortMode = mode;
+  saveUpnextSortMode(mode);
+  byId("sort-priority").setAttribute("aria-pressed", String(mode === "priority"));
+  byId("sort-category").setAttribute("aria-pressed", String(mode === "category"));
+  if (state.today) renderOther(state.today.other_today);
+}
+
+const categoryDialog = byId("category-dialog");
+
+function categoryRow(name) {
+  const row = makeElement("div", "category-row");
+  row.append(makeElement("span", "category-row-name", name));
+  const input = makeElement("input", "category-row-input");
+  input.type = "text";
+  input.maxLength = 80;
+  input.value = name;
+  input.autocomplete = "off";
+  input.setAttribute("aria-label", `Rename category ${name}`);
+  const rename = async () => {
+    byId("category-dialog-error").textContent = "";
+    const next = input.value.trim();
+    if (!next || next === name) {
+      input.value = name;
+      return;
+    }
+    try {
+      await request("/api/categories/rename", {method: "POST", body: {from: name, to: next}});
+      await loadCategories();
+      renderCategoryManageList();
+      await loadToday();
+      if (state.laterOpen) await loadLater();
+    } catch (error) {
+      byId("category-dialog-error").textContent = error.message || "Could not rename that category.";
+      input.value = name;
+    }
+  };
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      input.blur();
+    }
+  });
+  input.addEventListener("blur", rename);
+  row.append(input);
+  return row;
+}
+
+function renderCategoryManageList() {
+  const list = byId("category-list");
+  list.replaceChildren();
+  state.categories.forEach((name) => list.append(categoryRow(name)));
+  byId("category-list-empty").hidden = state.categories.length > 0;
+}
+
+byId("manage-categories-button").addEventListener("click", async () => {
+  byId("category-dialog-error").textContent = "";
+  renderCategoryManageList();
+  categoryDialog.showModal();
+  await loadCategories();
+  renderCategoryManageList();
+});
+byId("category-dialog-close").addEventListener("click", () => categoryDialog.close());
+categoryDialog.addEventListener("click", event => {
+  if (event.target !== categoryDialog) return;
+  const bounds = categoryDialog.getBoundingClientRect();
+  if (event.clientY < bounds.top || event.clientY > bounds.bottom ||
+      event.clientX < bounds.left || event.clientX > bounds.right) categoryDialog.close();
+});
+
 const newDialog = byId("new-dialog");
 function startTask() {
   byId("new-error").textContent = "";
@@ -1331,13 +1567,18 @@ byId("add-form").addEventListener("submit", async (event) => {
   const title = input.value.trim();
   if (!title) return;
   const mustDo = byId("new-must").checked;
+  const categoryInput = byId("new-category");
+  const group = categoryInput ? categoryInput.value.trim() : "";
   form.dataset.busy = "1";
   try {
-    await request("/api/tasks", {method: "POST", body: {title, must_do: mustDo}});
+    const body = group ? {title, must_do: mustDo, list_group: group} : {title, must_do: mustDo};
+    await request("/api/tasks", {method: "POST", body});
     input.value = "";
     byId("new-must").checked = false;
+    if (categoryInput) categoryInput.value = "";
     newDialog.close();
     await loadToday();
+    if (group) await loadCategories();
   } catch (error) {
     if (error.status === 409) {
       input.value = "";
@@ -1354,6 +1595,16 @@ byId("add-form").addEventListener("submit", async (event) => {
 
 byId("other-toggle").addEventListener("click", () => {
   state.otherOpen = !state.otherOpen;
+  if (state.today) renderOther(state.today.other_today);
+});
+
+byId("sort-priority").setAttribute("aria-pressed", String(state.sortMode === "priority"));
+byId("sort-category").setAttribute("aria-pressed", String(state.sortMode === "category"));
+byId("sort-priority").addEventListener("click", () => setUpnextSortMode("priority"));
+byId("sort-category").addEventListener("click", () => setUpnextSortMode("category"));
+
+byId("category-filter").addEventListener("change", (event) => {
+  state.categoryFilter = event.target.value;
   if (state.today) renderOther(state.today.other_today);
 });
 
@@ -1923,6 +2174,7 @@ document.addEventListener("click", (event) => {
 byId("search-detail-close").addEventListener("click", () => byId("search-detail-dialog").close());
 
 loadToday();
+loadCategories();
 window.setInterval(() => {
   if (document.hidden) return;
   if (state.dragging || state.completing.size || state.renaming !== null || state.subtaskEditingTitle !== null || copyModalOpen() || liveNoteEditor()) return;

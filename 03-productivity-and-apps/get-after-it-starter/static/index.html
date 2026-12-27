@@ -102,6 +102,15 @@
       <div class="section-heading">
         <h2 class="today-heading"><button id="other-toggle" aria-controls="other-list" class="text-button" type="button" aria-expanded="true">Up next</button></h2>
         <span id="other-count" class="count">0</span>
+        <div class="upnext-controls" id="upnext-controls">
+          <label class="sr-only" for="category-filter">Filter by category</label>
+          <select id="category-filter" class="category-filter"></select>
+          <div class="sort-toggle" role="group" aria-label="Sort Up next">
+            <button type="button" id="sort-priority" class="sort-toggle-button" aria-pressed="true">By Priority</button>
+            <button type="button" id="sort-category" class="sort-toggle-button" aria-pressed="false">By Category</button>
+          </div>
+          <button type="button" id="manage-categories-button" class="small-action" aria-haspopup="dialog">Manage categories</button>
+        </div>
         <div class="task-search" id="task-search">
           <svg class="task-search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m17 17-4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <input id="task-search-input" class="task-search-input" type="text" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="task-search-results" aria-autocomplete="list" placeholder="Search tasks" autocomplete="off">
@@ -157,8 +166,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
           </button>
         </div>
+        <div class="add-row add-row-category">
+          <label class="add-label sr-only" for="new-category">Category</label>
+          <input id="new-category" name="category" type="text" maxlength="80" autocomplete="off" placeholder="Category (optional)" list="category-options">
+        </div>
         <p id="cap-note" class="field-note" hidden>Must-dos are full. Close one to add another.</p>
       </form>
+      <datalist id="category-options"></datalist>
 
       <p class="field-note" role="alert" id="new-error"></p>
     </dialog>
@@ -170,6 +184,16 @@
       </div>
       <div id="search-detail-body" class="search-detail-body"></div>
       <div class="note-actions" id="search-detail-actions"></div>
+    </dialog>
+
+    <dialog id="category-dialog" class="new-dialog category-dialog" aria-labelledby="category-dialog-heading">
+      <div class="section-heading">
+        <h2 id="category-dialog-heading">Manage categories</h2>
+        <button class="close-panel" type="button" id="category-dialog-close">Close</button>
+      </div>
+      <div id="category-list" class="category-list"></div>
+      <p id="category-list-empty" class="empty" hidden>No categories yet.</p>
+      <p class="field-note" role="alert" id="category-dialog-error"></p>
     </dialog>
 
     <p id="toast" class="toast" hidden></p>

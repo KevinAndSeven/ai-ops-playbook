@@ -2,6 +2,22 @@
 
 The [AI Ops Playbook](README.md) log follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dated entries record changes to the operating routine and tools.
 
+## [2026-12-27]
+
+See [productivity](03-productivity-and-apps/).
+
+### Fixed
+
+- The Get After It starter's Today page no longer throws "label is not defined" when rendering a task row. A variable used by a task's "..." button was declared only inside one branch of the row's title block; it is now set once at the top of the row so every branch can use it.
+
+### Added
+
+- [Task categories](03-productivity-and-apps/get-after-it-starter/README.md#daily-use) in the Get After It starter: an optional category on a task, set when adding it or edited later from its details. Up next can be filtered by category, including Uncategorized, and switched between By Priority and By Category (grouped under a heading per category). A Manage categories dialog renames a category across every task that has it.
+
+### Changed
+
+- A new open task in Up next (one that is not a must-do, including one bumped out of Daily focus by the cap) now lands at the top of the list instead of the bottom. Must-dos and Later tasks keep the old order.
+
 ## Unreleased
 
 ### Fixed

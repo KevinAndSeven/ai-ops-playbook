@@ -842,3 +842,40 @@ dialog.copy-modal::backdrop { background: rgba(0,0,0,0.32); }
   .subtask-add-input { height: var(--hit); font-size: 16px; }
   .subtask-title-input, .subtask-owner-input, .subtask-due-input, .subtask-notes-input { font-size: 16px; }
 }
+
+/* Categories: Up next controls, the New task dialog's category field, the inline
+   category editor in a task's note panel, and the Manage categories dialog. */
+.add-row-category { margin-top: var(--s-2); }
+.upnext-controls { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.category-filter {
+  height: 32px; padding: 0 var(--s-3); border: 0; border-radius: 999px;
+  background: var(--field); color: var(--ink); font-size: var(--text-sm); font-weight: var(--w-medium);
+}
+.sort-toggle { display: inline-flex; gap: 2px; background: var(--field); border-radius: 999px; padding: 2px; }
+.sort-toggle-button {
+  height: 28px; padding: 0 var(--s-3); border: 0; border-radius: 999px;
+  background: none; color: var(--ink-2); font-size: var(--text-sm); font-weight: var(--w-medium);
+}
+.sort-toggle-button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.group-editor { margin: var(--s-2) 0 0 var(--hit); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.group-editor-label { font-size: var(--text-sm); font-weight: var(--w-medium); color: var(--ink-2); }
+.group-input {
+  flex: 1; min-width: 120px; height: 32px; padding: 0 var(--s-3);
+  border: 0; border-radius: var(--radius-sm);
+  background: var(--sunken); color: var(--ink); font-size: var(--text-base);
+}
+.group-input:focus { background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--accent); outline: 0; }
+.category-dialog .category-list { display: flex; flex-direction: column; gap: var(--s-2); }
+.category-row { display: flex; align-items: center; gap: var(--s-3); }
+.category-row-name { flex: 0 0 auto; min-width: 100px; color: var(--ink-2); font-size: var(--text-sm); }
+.category-row-input {
+  flex: 1; min-width: 0; height: 40px; padding: 0 var(--s-3);
+  border: 0; border-radius: var(--radius-sm);
+  background: var(--sunken); color: var(--ink); font-size: var(--text-base);
+}
+.category-row-input:focus { background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--accent); outline: 0; }
+
+@media (pointer: coarse) {
+  .category-filter, .sort-toggle-button, .group-input, .category-row-input { font-size: 16px; }
+  .category-filter, .sort-toggle-button { min-height: 44px; }
+}

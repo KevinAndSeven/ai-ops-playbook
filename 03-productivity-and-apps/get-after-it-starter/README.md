@@ -20,6 +20,8 @@ On Linux you can use the same shell script and ignore the login agent. If you ne
 ## Daily use
 
 - **Today** holds three open must-dos by default. Additional work stays visible under other tasks. Close one to free a slot. Change `must_do_cap` in your private settings and restart to adjust it.
+- **Up next** adds a new open task (one that is not a must-do, including one bumped out of Daily focus by the cap) to the top of the list, not the bottom. Must-dos and Later tasks keep the old order.
+- **Categories** are optional. Add one when you create a task, or open a task's details and choose Category to set or clear it later. Filter Up next by category, including Uncategorized, with the picker beside the list. Switch Up next between By Priority and By Category with the toggle next to the filter; By Category groups tasks under a heading per category. Open Manage categories to rename a category everywhere it is used.
 - **Later** parks a task until you bring it back. Open tasks carry forward at midnight in `America/New_York`, including missed days when you restart.
 - **Plan** connects goals, weekly targets, and daily time blocks. Check off a linked target to complete its task.
 - **Intake** accepts notes from a [local bot](BOT_GUIDE.md). With the default empty model list, review unparsed notes yourself. The chat button copies task context, including notes, to the clipboard. Review it before pasting.
